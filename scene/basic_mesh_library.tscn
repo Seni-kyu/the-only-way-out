@@ -1,0 +1,74 @@
+[gd_scene format=4 uid="uid://bysjpt0b6rist"]
+
+[ext_resource type="PackedScene" uid="uid://6ti2mkxe8dy5" path="res://assets/prototype-kit/shape-cube.glb" id="1_o6ic1"]
+[ext_resource type="Texture2D" uid="uid://b5hxuh1iri82c" path="res://assets/texture/prototype/dark/texture_09.png" id="2_h4gpb"]
+[ext_resource type="PackedScene" uid="uid://0xby2oub313h" path="res://assets/prototype-kit/floor-thick.glb" id="3_awlwn"]
+[ext_resource type="PackedScene" uid="uid://b3jw7okgppw4k" path="res://assets/prototype-kit/column-low.glb" id="4_nm4sa"]
+[ext_resource type="PackedScene" uid="uid://c8jr21bmql0nv" path="res://assets/prototype-kit/wall-doorway-wide.glb" id="5_gx7sp"]
+[ext_resource type="PackedScene" uid="uid://ceu840pyrdgho" path="res://assets/prototype-kit/wall-doorway.glb" id="6_prftg"]
+[ext_resource type="PackedScene" uid="uid://40fl74wkt6ni" path="res://assets/prototype-kit/door-sliding-double.glb" id="7_mxwbm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iab30"]
+resource_name = "colormap"
+cull_mode = 2
+albedo_texture = ExtResource("2_h4gpb")
+uv1_triplanar = true
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_cw1ma"]
+_surfaces = [{
+"aabb": AABB(-0.1, 0, -0.5, 0.2, 1, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMAAwAGAAIABwAFAAAAAwAFAAcAAAAEAAcABwAGAAMABwAEAAIAAgAGAAcA"),
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("////////AAD/////AAAAAP//AAAAAAAAAAD//wAAAAD//wAA//8AAAAA/////wAAAAAAAAAAAAAAAAAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_iyu0h"]
+resource_name = "wall_wall"
+_surfaces = [{
+"aabb": AABB(-0.1, 0, -0.5, 0.2, 1, 1),
+"attribute_data": PackedByteArray("/3dlxv93Zcb/d5j5/3eY+f93Zcb/d5j5/3eY+f93Zcb/d5j5/3eY+f93Zcb/d2XG/3dlxv93mPn/d5j5/3dlxv93mPn/d5j5/3eY+f93mPn/d2XG/3dlxv93Zcb/d2XG"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_iab30"),
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////////7//////AAD/v///AAAAAP+///8AAP///78AAP//AAD//wAAAAAAAP////8AAAAA////////AAD//wAAAAD///+/AAAAAAAA/78AAP//AAD/vwAA//////+/////////AID//wAA//8AgAAAAAD//wCAAAD/////AIAAAAAA////v///AAD///+///8AAAAA/78AAAAAAAD/vwAA//8AAP///////wAA/////////////wAA/////////38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f////3////9/////f////3///wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_cw1ma")
+
+[node name="BasicMeshLibrary" type="Node3D" unique_id=623928653]
+
+[node name="shape-cube2" parent="." unique_id=1199116128 instance=ExtResource("1_o6ic1")]
+
+[node name="wall2" type="Node3D" parent="." unique_id=332820360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="wall" type="MeshInstance3D" parent="wall2" unique_id=1750413675]
+mesh = SubResource("ArrayMesh_iyu0h")
+
+[node name="floor-thick2" parent="." unique_id=1707582892 instance=ExtResource("3_awlwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="column-low2" parent="." unique_id=1267711222 instance=ExtResource("4_nm4sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="wall-doorway-wide2" parent="." unique_id=484305691 instance=ExtResource("5_gx7sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="wall-doorway2" parent="." unique_id=2088764001 instance=ExtResource("6_prftg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="door-sliding-double2" parent="." unique_id=1635435902 instance=ExtResource("7_mxwbm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)

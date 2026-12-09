@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dcwqukvc07nj2"]
+
+[ext_resource type="Script" uid="uid://d1v8urm2gpu0y" path="res://object/player/player.gd" id="1_3e465"]
+[ext_resource type="Shader" uid="uid://cgiq3gmeob5rg" path="res://shader/gameboy_filter.gdshader" id="2_pygg5"]
+[ext_resource type="Script" uid="uid://cnjvb24my832g" path="res://object/player/flashlight.gd" id="3_kymf3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cnxn5"]
+render_priority = 0
+shader = ExtResource("2_pygg5")
+shader_parameter/level1 = Color(0.03529412, 0.16470589, 0.16862746, 1)
+shader_parameter/level2 = Color(0.17254902, 0.30588236, 0.23921569, 1)
+shader_parameter/level3 = Color(0.54509807, 0.6745098, 0.41568628, 1)
+shader_parameter/level4 = Color(0.95686275, 0.8980392, 0.4862745, 1)
+shader_parameter/threshold1 = 0.36400001729
+shader_parameter/threshold2 = 0.4750000225625
+shader_parameter/threshold3 = 0.6
+shader_parameter/pixelation = 0.0050000002375
+
+[sub_resource type="SphereMesh" id="SphereMesh_i8ds5"]
+material = SubResource("ShaderMaterial_cnxn5")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="Curve" id="Curve_3e465"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6134021, 0.68539333), -1.6953793, -1.6953793, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8ds5"]
+
+[node name="Player" type="CharacterBody3D" unique_id=427656537]
+script = ExtResource("1_3e465")
+
+[node name="GameBoyFilter" type="MeshInstance3D" parent="." unique_id=765257393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("SphereMesh_i8ds5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=515126064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera3D" unique_id=1384397706]
+light_energy = 8.0
+spot_range = 7.5
+spot_attenuation = 0.37
+script = ExtResource("3_kymf3")
+brightness_graph = SubResource("Curve_3e465")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1917394294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_i8ds5")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1029025195]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.5, 0)
+visible = false
+light_energy = 7.425
+spot_range = 3.0
+spot_angle = 62.223614
+
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=922367333]
