@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bbq8pkjid06t8"]
+
+[ext_resource type="PackedScene" uid="uid://bwrxttbsfk77u" path="res://object/interactive-objects/door/door.tscn" id="1_b2e4b"]
+[ext_resource type="ArrayMesh" uid="uid://133lgmjlk6ov" path="res://assets/model/doors/door_square-c.tres" id="2_333w0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4unkc"]
+size = Vector3(0.2, 2.2, 1)
+
+[node name="Door" unique_id=644674275 node_paths=PackedStringArray("left_door") instance=ExtResource("1_b2e4b")]
+left_door = NodePath("MeshInstance3D2")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=87986057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.45)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." index="1" unique_id=1693391130]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.934025e-08, 1.1, 0.45)
+shape = SubResource("BoxShape3D_4unkc")
+
+[node name="MeshInstance3D" parent="." index="3" unique_id=1484906415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="4" unique_id=398936770]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.9)
+mesh = ExtResource("2_333w0")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="MeshInstance3D2" index="0" unique_id=976744408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
+remote_path = NodePath("../../CollisionShape3D2")

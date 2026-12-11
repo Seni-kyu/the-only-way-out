@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://27f4cjh84rbu"]
 
 [ext_resource type="Script" uid="uid://17aokssj6jcf" path="res://global/ui/global_ui.gd" id="1_mou73"]
-[ext_resource type="Texture2D" uid="uid://c26i1i5uyodc7" path="res://assets/background.png" id="2_q855t"]
-[ext_resource type="Texture2D" uid="uid://cp7c41tgjw4ra" path="res://assets/border.png" id="3_nkvww"]
+[ext_resource type="Texture2D" uid="uid://c26i1i5uyodc7" path="res://assets/sprite/background.png" id="2_q855t"]
+[ext_resource type="Script" uid="uid://dgiqd0d4ulw1r" path="res://global/ui/inventory_visual.gd" id="3_bw4gv"]
+[ext_resource type="Texture2D" uid="uid://cp7c41tgjw4ra" path="res://assets/sprite/border.png" id="3_nkvww"]
 [ext_resource type="Script" uid="uid://dbi4yjhk6c4jw" path="res://global/ui/bottom_panel.gd" id="4_bw4gv"]
-[ext_resource type="Texture2D" uid="uid://hn35m718c15q" path="res://assets/crosshair.png" id="4_q855t"]
+[ext_resource type="LabelSettings" uid="uid://b8ukicki1jqhr" path="res://resource/default_label_setting.tres" id="4_m8hjc"]
+[ext_resource type="Texture2D" uid="uid://hn35m718c15q" path="res://assets/sprite/crosshair.png" id="4_q855t"]
 [ext_resource type="FontFile" uid="uid://pw2bk6axwjdj" path="res://assets/font/Kenney Blocks.ttf" id="5_m8hjc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8ds5"]
@@ -39,12 +41,6 @@ font_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
 outline_size = 4
 outline_color = Color(0.17254902, 0.30588236, 0.23921569, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_yusut"]
-font_size = 7
-font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
-outline_size = 4
-outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_do475"]
 font_size = 10
 font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
@@ -56,6 +52,12 @@ bg_color = Color(0, 0, 0, 0)
 border_width_left = 32
 border_width_right = 32
 border_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ddn4i"]
+font_size = 7
+font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
+outline_size = 4
+outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ph8mc"]
 content_margin_left = 24.0
@@ -95,12 +97,6 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 anti_aliasing = false
-
-[sub_resource type="LabelSettings" id="LabelSettings_ddn4i"]
-font_size = 7
-font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
-outline_size = 4
-outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3b1fw"]
 
@@ -190,6 +186,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="UpperPanel" type="PanelContainer" parent="VBox" unique_id=2076236712]
@@ -322,48 +319,51 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="Inventory" type="VBoxContainer" parent="VBox/UpperPanel/HBox" unique_id=691530242]
+[node name="KeyInventory" type="VBoxContainer" parent="VBox/UpperPanel/HBox" unique_id=691530242 node_paths=PackedStringArray("slot_list")]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = -1
+script = ExtResource("3_bw4gv")
+type = 1
+slot_list = [NodePath("HBox/Slot1"), NodePath("HBox/Slot2"), NodePath("HBox/Slot3"), NodePath("HBox/Slot4"), NodePath("HBox/Slot5")]
 
-[node name="Label" type="Label" parent="VBox/UpperPanel/HBox/Inventory" unique_id=1130370334]
+[node name="Label" type="Label" parent="VBox/UpperPanel/HBox/KeyInventory" unique_id=1130370334]
 layout_mode = 2
 text = "KEYS"
-label_settings = SubResource("LabelSettings_yusut")
+label_settings = ExtResource("4_m8hjc")
 horizontal_alignment = 1
 
-[node name="HBox" type="HBoxContainer" parent="VBox/UpperPanel/HBox/Inventory" unique_id=481642099]
+[node name="HBox" type="HBoxContainer" parent="VBox/UpperPanel/HBox/KeyInventory" unique_id=481642099]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 10
 theme_override_constants/separation = -2
 
-[node name="TextureRect" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=325403721]
+[node name="Slot1" type="TextureRect" parent="VBox/UpperPanel/HBox/KeyInventory/HBox" unique_id=325403721]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=2024044246]
+[node name="Slot2" type="TextureRect" parent="VBox/UpperPanel/HBox/KeyInventory/HBox" unique_id=2024044246]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect3" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=53146247]
+[node name="Slot3" type="TextureRect" parent="VBox/UpperPanel/HBox/KeyInventory/HBox" unique_id=53146247]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect4" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=729739048]
+[node name="Slot4" type="TextureRect" parent="VBox/UpperPanel/HBox/KeyInventory/HBox" unique_id=729739048]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect5" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=1163828814]
+[node name="Slot5" type="TextureRect" parent="VBox/UpperPanel/HBox/KeyInventory/HBox" unique_id=1163828814]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("3_nkvww")
@@ -412,6 +412,23 @@ layout_mode = 2
 [node name="TextureRect" type="TextureRect" parent="VBox/MainScreen/CenterContainer" unique_id=1069195001]
 layout_mode = 2
 texture = ExtResource("4_q855t")
+
+[node name="Label" type="Label" parent="VBox/MainScreen/CenterContainer/TextureRect" unique_id=1763892076]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -41.0
+offset_right = 41.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press F to do something"
+label_settings = SubResource("LabelSettings_ddn4i")
+horizontal_alignment = 1
 
 [node name="BottomPanel" type="PanelContainer" parent="VBox" unique_id=1242749774]
 layout_mode = 2

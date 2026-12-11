@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b6ne2jkbrp8p2"]
+
+[ext_resource type="ArrayMesh" uid="uid://133lgmjlk6ov" path="res://assets/model/doors/door_square-c.tres" id="1_a3bcf"]
+[ext_resource type="ArrayMesh" uid="uid://c7smnolg87s64" path="res://assets/model/doors/door_square-d.tres" id="2_c2svk"]
+[ext_resource type="ArrayMesh" uid="uid://dbjxcabotmuni" path="res://assets/model/doors/door_round_a.tres" id="3_kpkud"]
+[ext_resource type="ArrayMesh" uid="uid://2jtybtvxjnl2" path="res://assets/model/doors/door_rotate_b.tres" id="4_w0iiw"]
+[ext_resource type="ArrayMesh" uid="uid://cx1xcqmf85qkx" path="res://assets/model/doors/door_round_c.tres" id="5_ve5it"]
+[ext_resource type="ArrayMesh" uid="uid://cph58nk7j10i2" path="res://assets/model/doors/door_round_d.tres" id="6_a05km"]
+[ext_resource type="ArrayMesh" uid="uid://cdl210dkrbor0" path="res://assets/model/doors/door_square_a.tres" id="7_a3bcf"]
+[ext_resource type="ArrayMesh" uid="uid://dapqs5h8vj2j3" path="res://assets/model/doors/door_square_b.tres" id="8_c2svk"]
+
+[node name="doors" unique_id=1755297138]
+
+[node name="door" parent="door-rotate-square-c" parent_id_path=PackedInt32Array(1941446883) index="0" unique_id=1433534073]
+mesh = ExtResource("1_a3bcf")
+
+[node name="door_001" parent="door-rotate-square-d" parent_id_path=PackedInt32Array(1313791629) index="0" unique_id=1978166098]
+mesh = ExtResource("2_c2svk")
+
+[node name="door_002" parent="door-rotate-round-a" parent_id_path=PackedInt32Array(1101465657) index="0" unique_id=2131493276]
+mesh = ExtResource("3_kpkud")
+
+[node name="door_003" parent="door-rotate-round-b" parent_id_path=PackedInt32Array(978666834) index="0" unique_id=1285196185]
+mesh = ExtResource("4_w0iiw")
+
+[node name="door_004" parent="door-rotate-round-c" parent_id_path=PackedInt32Array(1283192175) index="0" unique_id=45463665]
+mesh = ExtResource("5_ve5it")
+
+[node name="door_005" parent="door-rotate-round-d" parent_id_path=PackedInt32Array(482994391) index="0" unique_id=1850735170]
+mesh = ExtResource("6_a05km")
+
+[node name="door_006" parent="door-rotate-square-a" parent_id_path=PackedInt32Array(96974847) index="0" unique_id=797672662]
+mesh = ExtResource("7_a3bcf")
+
+[node name="door_007" parent="door-rotate-square-b" parent_id_path=PackedInt32Array(767564524) index="0" unique_id=1464186764]
+mesh = ExtResource("8_c2svk")

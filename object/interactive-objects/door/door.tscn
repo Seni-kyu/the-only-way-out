@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bwrxttbsfk77u"]
+
+[ext_resource type="Script" uid="uid://dep6b7xvdtwhx" path="res://object/interactive-objects/door/door.gd" id="1_3kkc7"]
+[ext_resource type="PackedScene" uid="uid://21bknq2xjpbc" path="res://object/interactive-objects/interactive_object.tscn" id="1_koove"]
+[ext_resource type="ArrayMesh" uid="uid://133lgmjlk6ov" path="res://assets/model/doors/door_square-c.tres" id="2_x10ce"]
+[ext_resource type="Texture2D" uid="uid://bxvyvju514nkh" path="res://assets/sprite/lock.png" id="4_if2d1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4unkc"]
+size = Vector3(0.2, 2.2, 1)
+
+[node name="Door" unique_id=644674275 node_paths=PackedStringArray("right_door") instance=ExtResource("1_koove")]
+script = ExtResource("1_3kkc7")
+push = true
+right_door = NodePath("MeshInstance3D")
+key_path = "res://object/item/item.tscn"
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=87986057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_4unkc")
+disabled = false
+
+[node name="Timer" type="Timer" parent="." index="1" unique_id=1504069471]
+wait_time = 0.5
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=1484906415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+mesh = ExtResource("2_x10ce")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="MeshInstance3D" index="0" unique_id=2122693753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
+remote_path = NodePath("../../CollisionShape3D")
+
+[node name="Lock" type="Sprite3D" parent="MeshInstance3D" index="1" unique_id=1801657742]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.14, 0.8, 0.7)
+pixel_size = 0.015
+shaded = true
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+texture_filter = 0
+texture = ExtResource("4_if2d1")
+
+[node name="Lock2" type="Sprite3D" parent="MeshInstance3D" index="2" unique_id=779769454]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.14, 0.8, 0.7)
+pixel_size = 0.015
+shaded = true
+alpha_cut = 1
+alpha_antialiasing_mode = 1
+texture_filter = 0
+texture = ExtResource("4_if2d1")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

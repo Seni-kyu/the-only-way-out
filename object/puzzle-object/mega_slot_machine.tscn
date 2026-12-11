@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c6wkxyxuqul1f"]
+
+[ext_resource type="PackedScene" uid="uid://b5jm8t3wa1tu8" path="res://assets/model/mega_slot_machine.glb" id="1_i5kev"]
+
+[node name="MegaSlotMachine" type="StaticBody3D" unique_id=296962307]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2030299746]
+
+[node name="mega_slot_machine" parent="." unique_id=1613830690 instance=ExtResource("1_i5kev")]
+
+[node name="gambling-machine" parent="mega_slot_machine" index="0" unique_id=137156968]
+cast_shadow = 0
+
+[node name="gambling-machine_002" parent="mega_slot_machine" index="1" unique_id=720863993]
+cast_shadow = 0
+
+[node name="gambling-machine_004" parent="mega_slot_machine" index="2" unique_id=1407094115]
+visible = false
+cast_shadow = 0
+
+[node name="slot channal" parent="mega_slot_machine" index="3" unique_id=269568889]
+cast_shadow = 0
+
+[node name="slot channal_001" parent="mega_slot_machine" index="4" unique_id=442752218]
+cast_shadow = 0
+
+[node name="slot channal_002" parent="mega_slot_machine" index="5" unique_id=178462402]
+cast_shadow = 0
+
+[node name="slot channal_003" parent="mega_slot_machine" index="6" unique_id=1442622637]
+cast_shadow = 0
+
+[node name="slot channal_004" parent="mega_slot_machine" index="7" unique_id=1444542678]
+cast_shadow = 0
+
+[node name="slot channal_005" parent="mega_slot_machine" index="8" unique_id=558994698]
+cast_shadow = 0
+
+[node name="slot channal_006" parent="mega_slot_machine" index="9" unique_id=1208409275]
+cast_shadow = 0
+
+[node name="slot channal_007" parent="mega_slot_machine" index="10" unique_id=469235060]
+cast_shadow = 0
+
+[node name="slot channal_008" parent="mega_slot_machine" index="11" unique_id=1282616299]
+cast_shadow = 0
+
+[node name="slot channal_009" parent="mega_slot_machine" index="12" unique_id=1427994138]
+cast_shadow = 0
+
+[node name="slot channal_010" parent="mega_slot_machine" index="13" unique_id=2076621276]
+cast_shadow = 0
+
+[node name="gambling-machine_001" parent="mega_slot_machine" index="14" unique_id=1653690137]
+cast_shadow = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=678505012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4000001, 0.8)
+light_color = Color(0.72, 1, 0.77133334, 1)
+light_energy = 2.5
+shadow_enabled = true
+
+[editable path="mega_slot_machine"]

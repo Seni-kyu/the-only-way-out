@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://xm21ybmpn6qp"]
 
-[ext_resource type="MeshLibrary" uid="uid://b4k88f332pggq" path="res://building_kit.res" id="1_oc5km"]
+[ext_resource type="MeshLibrary" uid="uid://crmlnqn3y4lw7" path="res://mesh-library/building_kit.res" id="1_eef46"]
 [ext_resource type="MeshLibrary" uid="uid://cef0j6h35eib" path="res://mesh-library/floor.res" id="2_bu71q"]
 
 [node name="Room" type="Node3D" unique_id=23405779]
 
 [node name="Wall" type="GridMap" parent="." unique_id=496925884]
-mesh_library = ExtResource("1_oc5km")
+mesh_library = ExtResource("1_eef46")
 cell_size = Vector3(0.5, 2.4, 0.5)
 cell_center_x = false
 cell_center_y = false
