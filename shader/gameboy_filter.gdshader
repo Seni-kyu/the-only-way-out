@@ -3,16 +3,16 @@ render_mode unshaded, depth_draw_always, cull_disabled, blend_mix;
 
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
 
-//uniform sampler2D color_gradient;
+uniform sampler2D color_gradient;
 
-uniform vec4 level1 : source_color = vec4(0,0,0,1);
-uniform vec4 level2 : source_color = vec4(0.5,0.5,0.5,1);
-uniform vec4 level3 : source_color = vec4(1,1,1,1);
-uniform vec4 level4 : source_color = vec4(1,1,1,1);
-
-uniform float threshold1 	: hint_range(0.0,1.0) = .1;
-uniform float threshold2 	: hint_range(0.0,1.0) = .4;
-uniform float threshold3	: hint_range(0.0,1.0) = .6;
+//uniform vec4 level1 : source_color = vec4(0,0,0,1);
+//uniform vec4 level2 : source_color = vec4(0.5,0.5,0.5,1);
+//uniform vec4 level3 : source_color = vec4(1,1,1,1);
+//uniform vec4 level4 : source_color = vec4(1,1,1,1);
+//
+//uniform float threshold1 	: hint_range(0.0,1.0) = .1;
+//uniform float threshold2 	: hint_range(0.0,1.0) = .4;
+//uniform float threshold3	: hint_range(0.0,1.0) = .6;
 
 uniform float pixelation : hint_range(0.001, 0.1) = 0.01;
 
@@ -48,15 +48,15 @@ void fragment(){
 	
 	float rgb_avg = (ALBEDO.r + ALBEDO.g + ALBEDO.b)/3.0 - 0.01;
 	rgb_avg = clamp(rgb_avg, 0.1, 0.9);
-	vec3 color = vec3(1.0);
-	if(rgb_avg < threshold1){
-		color = level1.rgb;
-	}else if(rgb_avg < threshold2){
-		color = level2.rgb;
-	}else if(rgb_avg < threshold3){
-		color = level3.rgb;
-	}else{
-		color = level4.rgb;
-	}
+	vec3 color = texture(color_gradient, vec2(rgb_avg, 0.0)).rgb;
+	//if(rgb_avg < threshold1){
+		//color = level1.rgb;
+	//}else if(rgb_avg < threshold2){
+		//color = level2.rgb;
+	//}else if(rgb_avg < threshold3){
+		//color = level3.rgb;
+	//}else{
+		//color = level4.rgb;
+	//}
 	ALBEDO = color;
 }

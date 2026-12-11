@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://27f4cjh84rbu"]
 
-[ext_resource type="Script" uid="uid://17aokssj6jcf" path="res://global/global_ui.gd" id="1_om0f0"]
-[ext_resource type="Texture2D" uid="uid://cp7c41tgjw4ra" path="res://assets/border.png" id="2_3b1fw"]
-[ext_resource type="Texture2D" uid="uid://c26i1i5uyodc7" path="res://assets/background.png" id="2_6p5se"]
-[ext_resource type="FontFile" uid="uid://pw2bk6axwjdj" path="res://assets/font/Kenney Blocks.ttf" id="2_yusut"]
+[ext_resource type="Script" uid="uid://17aokssj6jcf" path="res://global/ui/global_ui.gd" id="1_mou73"]
+[ext_resource type="Texture2D" uid="uid://c26i1i5uyodc7" path="res://assets/background.png" id="2_q855t"]
+[ext_resource type="Texture2D" uid="uid://cp7c41tgjw4ra" path="res://assets/border.png" id="3_nkvww"]
+[ext_resource type="Script" uid="uid://dbi4yjhk6c4jw" path="res://global/ui/bottom_panel.gd" id="4_bw4gv"]
+[ext_resource type="Texture2D" uid="uid://hn35m718c15q" path="res://assets/crosshair.png" id="4_q855t"]
+[ext_resource type="FontFile" uid="uid://pw2bk6axwjdj" path="res://assets/font/Kenney Blocks.ttf" id="5_m8hjc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8ds5"]
 content_margin_left = 8.0
@@ -13,9 +15,8 @@ content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yusut"]
 content_margin_left = 24.0
-content_margin_top = 6.0
+content_margin_top = 4.0
 content_margin_right = 24.0
-content_margin_bottom = 2.0
 bg_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 border_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 anti_aliasing = false
@@ -52,8 +53,8 @@ outline_color = Color(0.36078432, 0.49019608, 0.32941177, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvmxq"]
 bg_color = Color(0, 0, 0, 0)
-border_width_left = 16
-border_width_right = 16
+border_width_left = 32
+border_width_right = 32
 border_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ph8mc"]
@@ -63,7 +64,7 @@ content_margin_bottom = 2.0
 bg_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3b1fw"]
-texture = ExtResource("2_6p5se")
+texture = ExtResource("2_q855t")
 texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
@@ -110,7 +111,7 @@ outline_size = 4
 outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yusut"]
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 5.0
@@ -125,7 +126,7 @@ border_width_bottom = 3
 border_color = Color(0.8, 0.8, 0.8, 0)
 
 [node name="GlobalUI" type="CanvasLayer" unique_id=2057263418]
-script = ExtResource("1_om0f0")
+script = ExtResource("1_mou73")
 
 [node name="PauseMenu" type="Control" parent="." unique_id=1753853889]
 visible = false
@@ -203,6 +204,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
+size_flags_stretch_ratio = 1.24
 theme_override_styles/panel = SubResource("StyleBoxFlat_qtttl")
 
 [node name="Grid" type="GridContainer" parent="VBox/UpperPanel/HBox/Mentality" unique_id=1906922785]
@@ -217,42 +219,53 @@ label_settings = SubResource("LabelSettings_iqh16")
 
 [node name="HealthBoxes" type="HBoxContainer" parent="VBox/UpperPanel/HBox/Mentality/Grid" unique_id=2044862600]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TextureRect" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=1727317211]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=684186280]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect2" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=1100037529]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect2" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=604148558]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect3" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=822079268]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect3" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=915642701]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect4" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=90199373]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect4" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=1329528108]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect5" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=1716435986]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect5" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/HealthBoxes" unique_id=1145839718]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
 [node name="SanityLabel" type="Label" parent="VBox/UpperPanel/HBox/Mentality/Grid" unique_id=926254971]
 layout_mode = 2
@@ -261,42 +274,53 @@ label_settings = SubResource("LabelSettings_iqh16")
 
 [node name="SanityBoxes" type="HBoxContainer" parent="VBox/UpperPanel/HBox/Mentality/Grid" unique_id=2080388415]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TextureRect" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=2143110403]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1336593015]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect2" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1307677073]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect2" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=436232142]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect3" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1119905602]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect3" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1711829619]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect4" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1825390659]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect4" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1994064346]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
-[node name="TextureRect5" type="TextureRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=1637914469]
-custom_minimum_size = Vector2(8, 8)
+[node name="NinePatchRect5" type="NinePatchRect" parent="VBox/UpperPanel/HBox/Mentality/Grid/SanityBoxes" unique_id=826021965]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_6p5se")
-expand_mode = 1
+size_flags_horizontal = 3
+texture = ExtResource("2_q855t")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
 [node name="Inventory" type="VBoxContainer" parent="VBox/UpperPanel/HBox" unique_id=691530242]
 layout_mode = 2
@@ -318,38 +342,38 @@ theme_override_constants/separation = -2
 [node name="TextureRect" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=325403721]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect2" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=2024044246]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect3" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=53146247]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect4" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=729739048]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect5" type="TextureRect" parent="VBox/UpperPanel/HBox/Inventory/HBox" unique_id=1163828814]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="Map" type="NinePatchRect" parent="VBox/UpperPanel/HBox" unique_id=944295883]
 custom_minimum_size = Vector2(48, 32)
 layout_mode = 2
-size_flags_horizontal = 10
-texture = ExtResource("2_3b1fw")
+size_flags_horizontal = 3
+texture = ExtResource("3_nkvww")
 region_rect = Rect2(0, 0, 32, 32)
 patch_margin_left = 7
 patch_margin_top = 7
@@ -375,17 +399,25 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hvmxq")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="VBox/MainScreen" unique_id=1720921152]
 layout_mode = 2
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 region_rect = Rect2(0, 0, 32, 32)
 patch_margin_left = 7
 patch_margin_top = 7
 patch_margin_right = 7
 patch_margin_bottom = 7
 
+[node name="CenterContainer" type="CenterContainer" parent="VBox/MainScreen" unique_id=89633373]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBox/MainScreen/CenterContainer" unique_id=1069195001]
+layout_mode = 2
+texture = ExtResource("4_q855t")
+
 [node name="BottomPanel" type="PanelContainer" parent="VBox" unique_id=1242749774]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_ph8mc")
+script = ExtResource("4_bw4gv")
 metadata/_edit_use_anchors_ = true
 
 [node name="HBox" type="HBoxContainer" parent="VBox/BottomPanel" unique_id=463207317]
@@ -401,20 +433,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -2
 
-[node name="Label" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=1491292917]
+[node name="StatusLabel" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=1491292917]
 layout_mode = 2
 text = "STATUS"
 label_settings = SubResource("LabelSettings_6p5se")
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=710122190]
+[node name="Status" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=710122190]
 layout_mode = 2
 text = "HIDDEN"
 label_settings = SubResource("LabelSettings_qtttl")
 horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=2034788679]
-layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="VBox/BottomPanel/HBox" unique_id=2124988129]
 layout_mode = 2
@@ -441,21 +470,21 @@ theme_override_constants/separation = -1
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect2" type="TextureRect" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems/ConsumableItems2" unique_id=491004562]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="TextureRect3" type="TextureRect" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems/ConsumableItems2" unique_id=1804863434]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
-texture = ExtResource("2_3b1fw")
+texture = ExtResource("3_nkvww")
 expand_mode = 1
 
 [node name="FlashlightLife" type="VBoxContainer" parent="VBox/BottomPanel/HBox" unique_id=2096441456]
@@ -482,7 +511,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("2_yusut")
+theme_override_fonts/font = ExtResource("5_m8hjc")
 theme_override_styles/background = SubResource("StyleBoxTexture_yusut")
 theme_override_styles/fill = SubResource("StyleBoxFlat_cnxn5")
 max_value = 10.0
@@ -503,10 +532,8 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("2_yusut")
+theme_override_fonts/font = ExtResource("5_m8hjc")
 theme_override_styles/background = SubResource("StyleBoxTexture_yusut")
 theme_override_styles/fill = SubResource("StyleBoxFlat_cnxn5")
-max_value = 10.0
 step = 1.0
-value = 7.0
 show_percentage = false

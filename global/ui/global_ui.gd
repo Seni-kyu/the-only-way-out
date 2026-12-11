@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name GlobalUI
 
+@onready var bottom_panel: UIBottomPanel = $VBox/BottomPanel
+
 const CAMERA_BOUNCING_MAX_DISTANCE: float = 0.1
 
 signal camera_state_changed

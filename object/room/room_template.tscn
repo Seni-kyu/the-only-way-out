@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://xm21ybmpn6qp"]
+
+[ext_resource type="MeshLibrary" uid="uid://b4k88f332pggq" path="res://building_kit.res" id="1_oc5km"]
+[ext_resource type="MeshLibrary" uid="uid://cef0j6h35eib" path="res://mesh-library/floor.res" id="2_bu71q"]
+
+[node name="Room" type="Node3D" unique_id=23405779]
+
+[node name="Wall" type="GridMap" parent="." unique_id=496925884]
+mesh_library = ExtResource("1_oc5km")
+cell_size = Vector3(0.5, 2.4, 0.5)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+
+[node name="Floor" type="GridMap" parent="." unique_id=131083168]
+mesh_library = ExtResource("2_bu71q")
+cell_size = Vector3(1, 2.4, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+
+[node name="Lights" type="Node3D" parent="." unique_id=906271575]
+
+[node name="Furnitures" type="Node3D" parent="." unique_id=230664506]
+
+[node name="ConnectMarkers" type="Node3D" parent="." unique_id=243124343]
