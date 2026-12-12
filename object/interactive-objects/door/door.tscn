@@ -8,11 +8,15 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_4unkc"]
 size = Vector3(0.2, 2.2, 1)
 
-[node name="Door" unique_id=644674275 node_paths=PackedStringArray("right_door") instance=ExtResource("1_koove")]
+[node name="Door" unique_id=644674275 node_paths=PackedStringArray("right_door", "lock_1", "lock_2") instance=ExtResource("1_koove")]
 script = ExtResource("1_3kkc7")
-push = true
+opened = false
+push = false
 right_door = NodePath("MeshInstance3D")
-key_path = "res://object/item/item.tscn"
+lock_1 = NodePath("MeshInstance3D/Lock")
+lock_2 = NodePath("MeshInstance3D/Lock2")
+feedback_text = "Open Door"
+key_path = "res://object/item/simple_key.tscn"
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=87986057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
@@ -33,6 +37,7 @@ remote_path = NodePath("../../CollisionShape3D")
 
 [node name="Lock" type="Sprite3D" parent="MeshInstance3D" index="1" unique_id=1801657742]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.14, 0.8, 0.7)
+visible = false
 pixel_size = 0.015
 shaded = true
 alpha_cut = 1
@@ -42,6 +47,7 @@ texture = ExtResource("4_if2d1")
 
 [node name="Lock2" type="Sprite3D" parent="MeshInstance3D" index="2" unique_id=779769454]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.14, 0.8, 0.7)
+visible = false
 pixel_size = 0.015
 shaded = true
 alpha_cut = 1

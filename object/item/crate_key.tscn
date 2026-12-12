@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkb3rtg8ufxge"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_h3duw"]
+[ext_resource type="Texture2D" uid="uid://c3gnpdbkygcvg" path="res://assets/sprite/crate_key.png" id="2_g6bii"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h3duw"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="CrateKey" unique_id=1996116106 instance=ExtResource("1_h3duw")]
+item_name = "Crate Key"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+shape = SubResource("BoxShape3D_h3duw")
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_g6bii")

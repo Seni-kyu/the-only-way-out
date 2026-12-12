@@ -1,63 +1,745 @@
 [gd_scene format=3 uid="uid://c6wkxyxuqul1f"]
 
 [ext_resource type="PackedScene" uid="uid://b5jm8t3wa1tu8" path="res://assets/model/mega_slot_machine.glb" id="1_i5kev"]
+[ext_resource type="Script" uid="uid://dvjs04gaa4t0i" path="res://object/puzzle-object/mega_slot_machine.gd" id="1_uguib"]
+[ext_resource type="Texture2D" uid="uid://c0i2w64oybd0r" path="res://assets/sprite/skull.png" id="2_qmfmt"]
+[ext_resource type="Script" uid="uid://gobof0kfj47v" path="res://object/puzzle-object/lever.gd" id="3_4y4u3"]
+[ext_resource type="Texture2D" uid="uid://cjx48txpqxkni" path="res://assets/sprite/porasitsu.png" id="3_q1tqs"]
+[ext_resource type="Texture2D" uid="uid://d1bu666u6yqya" path="res://assets/sprite/exit.png" id="4_ws7yw"]
+[ext_resource type="Script" uid="uid://dep6b7xvdtwhx" path="res://object/interactive-objects/door/door.gd" id="7_7gopi"]
+[ext_resource type="Script" uid="uid://b72h11fdqyipv" path="res://object/puzzle-object/crank_slot.gd" id="8_3nyli"]
+[ext_resource type="Texture2D" uid="uid://ch3t2wxfy1f2q" path="res://assets/sprite/cranker-horizontal.png" id="9_3nyli"]
 
-[node name="MegaSlotMachine" type="StaticBody3D" unique_id=296962307]
+[sub_resource type="BoxShape3D" id="BoxShape3D_mipxq"]
+size = Vector3(2.4, 1.9, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gopi"]
+size = Vector3(0.16210938, 0.31628418, 0.10839844)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpyup"]
+size = Vector3(1.4, 0.91625977, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3nyli"]
+size = Vector3(0.6, 0.5, 0.5)
+
+[node name="MegaSlotMachine" type="StaticBody3D" unique_id=296962307 node_paths=PackedStringArray("slot_list", "lever")]
+script = ExtResource("1_uguib")
+slot_list = [NodePath("mega_slot_machine/slot channal"), NodePath("mega_slot_machine/slot channal_001"), NodePath("mega_slot_machine/slot channal_002"), NodePath("mega_slot_machine/slot channal_003"), NodePath("mega_slot_machine/slot channal_004"), NodePath("mega_slot_machine/slot channal_005"), NodePath("mega_slot_machine/slot channal_006"), NodePath("mega_slot_machine/slot channal_007"), NodePath("mega_slot_machine/slot channal_008"), NodePath("mega_slot_machine/slot channal_009"), NodePath("mega_slot_machine/slot channal_010")]
+lever = NodePath("mega_slot_machine/gambling-machine_002/Lever")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2030299746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.9500001, 0)
+shape = SubResource("BoxShape3D_mipxq")
 
 [node name="mega_slot_machine" parent="." unique_id=1613830690 instance=ExtResource("1_i5kev")]
 
-[node name="gambling-machine" parent="mega_slot_machine" index="0" unique_id=137156968]
+[node name="gambling-machine" parent="mega_slot_machine" index="0" unique_id=99379655]
 cast_shadow = 0
 
-[node name="gambling-machine_002" parent="mega_slot_machine" index="1" unique_id=720863993]
+[node name="gambling-machine_002" parent="mega_slot_machine" index="1" unique_id=1377691379]
 cast_shadow = 0
 
-[node name="gambling-machine_004" parent="mega_slot_machine" index="2" unique_id=1407094115]
+[node name="Lever" type="StaticBody3D" parent="mega_slot_machine/gambling-machine_002" index="0" unique_id=644674275]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_4y4u3")
+feedback_text = "Pull the Lever"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mega_slot_machine/gambling-machine_002/Lever" unique_id=87986057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.053710997, 0.120666504, 0)
+shape = SubResource("BoxShape3D_7gopi")
+
+[node name="gambling-machine_004" parent="mega_slot_machine" index="2" unique_id=1764149008]
 visible = false
 cast_shadow = 0
 
-[node name="slot channal" parent="mega_slot_machine" index="3" unique_id=269568889]
+[node name="slot channal" parent="mega_slot_machine" index="3" unique_id=1229488334]
 cast_shadow = 0
 
-[node name="slot channal_001" parent="mega_slot_machine" index="4" unique_id=442752218]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal" index="0" unique_id=1807439625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal" index="1" unique_id=567637629]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal" index="2" unique_id=343955029]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal" index="3" unique_id=2050957828]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal" index="4" unique_id=1458800680]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal" index="5" unique_id=480955993]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_001" parent="mega_slot_machine" index="4" unique_id=1480330139]
 cast_shadow = 0
 
-[node name="slot channal_002" parent="mega_slot_machine" index="5" unique_id=178462402]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="0" unique_id=1171380448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="1" unique_id=1466607686]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="2" unique_id=1160406697]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="3" unique_id=1875498561]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="4" unique_id=1709518839]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_001" index="5" unique_id=831527510]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_002" parent="mega_slot_machine" index="5" unique_id=836409422]
 cast_shadow = 0
 
-[node name="slot channal_003" parent="mega_slot_machine" index="6" unique_id=1442622637]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="0" unique_id=745284641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="1" unique_id=112402801]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="2" unique_id=1183997491]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="3" unique_id=1289978974]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="4" unique_id=353342526]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_002" index="5" unique_id=323515919]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_003" parent="mega_slot_machine" index="6" unique_id=1549389545]
 cast_shadow = 0
 
-[node name="slot channal_004" parent="mega_slot_machine" index="7" unique_id=1444542678]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="0" unique_id=1935440118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="1" unique_id=1399543447]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="2" unique_id=1542387846]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="3" unique_id=1086774945]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="4" unique_id=101214245]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_003" index="5" unique_id=1182772484]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_004" parent="mega_slot_machine" index="7" unique_id=32591508]
 cast_shadow = 0
 
-[node name="slot channal_005" parent="mega_slot_machine" index="8" unique_id=558994698]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="0" unique_id=1817894363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="1" unique_id=1274020347]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="2" unique_id=765626684]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="3" unique_id=871595292]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="4" unique_id=24630654]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_004" index="5" unique_id=1553690538]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_005" parent="mega_slot_machine" index="8" unique_id=1545738716]
 cast_shadow = 0
 
-[node name="slot channal_006" parent="mega_slot_machine" index="9" unique_id=1208409275]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="0" unique_id=1734450466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="1" unique_id=1886639639]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="2" unique_id=953523319]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="3" unique_id=31305803]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="4" unique_id=1040431181]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_005" index="5" unique_id=1542073993]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_006" parent="mega_slot_machine" index="9" unique_id=293715789]
+transform = Transform3D(-6.989298e-07, 4.2900004, 0, -4.2900004, -6.989298e-07, 0, 0, 0, 4.29, -0.88000005, 1.1, 0.031906962)
 cast_shadow = 0
 
-[node name="slot channal_007" parent="mega_slot_machine" index="10" unique_id=469235060]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="0" unique_id=1127563101]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="1" unique_id=1579345770]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.49999997, -2.1855692e-08, 0.86602545, -0.86602545, 3.7855173e-08, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="2" unique_id=1156090923]
+transform = Transform3D(-4.371139e-08, -1.0000001, 0, -0.50000006, 2.1855698e-08, 0.8660255, -0.8660254, 3.7855177e-08, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="3" unique_id=849534461]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -1, 4.37114e-08, -1.5099585e-07, 1.509958e-07, -6.600238e-15, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="4" unique_id=1342231414]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -0.49999985, 2.1855692e-08, -0.8660257, 0.8660255, -3.7855187e-08, -0.49999997, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_006" index="5" unique_id=2059529771]
+transform = Transform3D(-4.371139e-08, -1.0000004, 0, 0.50000006, -2.1855703e-08, -0.8660257, 0.8660254, -3.7855187e-08, 0.50000024, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_007" parent="mega_slot_machine" index="10" unique_id=2109673044]
 cast_shadow = 0
 
-[node name="slot channal_008" parent="mega_slot_machine" index="11" unique_id=1282616299]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="0" unique_id=519435604]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="1" unique_id=1846374747]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.49999997, -2.1855692e-08, 0.86602545, -0.86602545, 3.7855173e-08, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="2" unique_id=2131756067]
+transform = Transform3D(-4.371139e-08, -1.0000001, 0, -0.50000006, 2.1855698e-08, 0.8660255, -0.8660254, 3.7855177e-08, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="3" unique_id=1002675189]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -1, 4.37114e-08, -1.5099585e-07, 1.509958e-07, -6.600238e-15, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="4" unique_id=826208761]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -0.49999985, 2.1855692e-08, -0.8660257, 0.8660255, -3.7855187e-08, -0.49999997, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_007" index="5" unique_id=46423244]
+transform = Transform3D(-4.371139e-08, -1.0000004, 0, 0.50000006, -2.1855703e-08, -0.8660257, 0.8660254, -3.7855187e-08, 0.50000024, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_008" parent="mega_slot_machine" index="11" unique_id=105605530]
 cast_shadow = 0
 
-[node name="slot channal_009" parent="mega_slot_machine" index="12" unique_id=1427994138]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="0" unique_id=671372932]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="1" unique_id=408001945]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.49999997, -2.1855692e-08, 0.86602545, -0.86602545, 3.7855173e-08, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="2" unique_id=2131252911]
+transform = Transform3D(-4.371139e-08, -1.0000001, 0, -0.50000006, 2.1855698e-08, 0.8660255, -0.8660254, 3.7855177e-08, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="3" unique_id=1844455743]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -1, 4.37114e-08, -1.5099585e-07, 1.509958e-07, -6.600238e-15, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="4" unique_id=1222070678]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -0.49999985, 2.1855692e-08, -0.8660257, 0.8660255, -3.7855187e-08, -0.49999997, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_008" index="5" unique_id=1644524069]
+transform = Transform3D(-4.371139e-08, -1.0000004, 0, 0.50000006, -2.1855703e-08, -0.8660257, 0.8660254, -3.7855187e-08, 0.50000024, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_009" parent="mega_slot_machine" index="12" unique_id=1444823123]
+transform = Transform3D(-4.892509e-07, 3.0030005, 0, -3.0030005, -4.892509e-07, 0, 0, 0, 3.0029998, 0.42900005, 1.1, 0.031906962)
 cast_shadow = 0
 
-[node name="slot channal_010" parent="mega_slot_machine" index="13" unique_id=2076621276]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="0" unique_id=1475238671]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.044116717)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="1" unique_id=1964142426]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.49999997, -2.1855692e-08, 0.86602545, -0.86602545, 3.7855173e-08, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="2" unique_id=1958158201]
+transform = Transform3D(-4.371139e-08, -1.0000001, 0, -0.50000006, 2.1855698e-08, 0.8660255, -0.8660254, 3.7855177e-08, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="3" unique_id=1604601299]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -1, 4.37114e-08, -1.5099585e-07, 1.509958e-07, -6.600238e-15, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="4" unique_id=196501242]
+transform = Transform3D(-4.371139e-08, -1.0000002, 0, -0.49999985, 2.1855692e-08, -0.8660257, 0.8660255, -3.7855187e-08, -0.49999997, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_009" index="5" unique_id=1934976593]
+transform = Transform3D(-4.371139e-08, -1.0000004, 0, 0.50000006, -2.1855703e-08, -0.8660257, 0.8660254, -3.7855187e-08, 0.50000024, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="slot channal_010" parent="mega_slot_machine" index="13" unique_id=722761367]
+transform = Transform3D(7.098, 0, 0, 0, 7.0980015, 0, 0, 0, 7.0980015, 0, 1.4, 0.031906962)
 cast_shadow = 0
 
-[node name="gambling-machine_001" parent="mega_slot_machine" index="14" unique_id=1653690137]
+[node name="Sprite3D" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="0" unique_id=1954646126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044116717)
 cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D2" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="1" unique_id=1705283370]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0.038206205, 0.02205836)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D3" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="2" unique_id=1199172793]
+transform = Transform3D(1, 0, 0, 0, -0.5000001, 0.8660255, 0, -0.8660255, -0.5000001, 0, 0.038206205, -0.022058364)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D4" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="3" unique_id=1529723509]
+transform = Transform3D(1, 0, 0, 0, -1.0000002, -1.3435817e-07, 0, 1.3435817e-07, -1.0000002, 0, 0, -0.044116728)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_q1tqs")
+
+[node name="Sprite3D5" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="4" unique_id=924240808]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.8660257, 0, 0.8660257, -0.5, 0, -0.038206205, -0.022058357)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qmfmt")
+
+[node name="Sprite3D6" type="Sprite3D" parent="mega_slot_machine/slot channal_010" index="5" unique_id=403585684]
+transform = Transform3D(1, 0, 0, 0, 0.5000003, -0.8660256, 0, 0.8660256, 0.5000003, 0, -0.038206205, 0.022058371)
+cast_shadow = 0
+pixel_size = 0.0015
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4_ws7yw")
+
+[node name="gambling-machine_001" parent="mega_slot_machine" index="14" unique_id=1200515311]
+cast_shadow = 0
+
+[node name="InnerPanel" type="StaticBody3D" parent="mega_slot_machine/gambling-machine_001" index="0" unique_id=419236971 node_paths=PackedStringArray("right_door")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("7_7gopi")
+right_door = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mega_slot_machine/gambling-machine_001/InnerPanel" unique_id=394299911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70000005, 0, 0)
+shape = SubResource("BoxShape3D_rpyup")
+
+[node name="Timer" type="Timer" parent="mega_slot_machine/gambling-machine_001/InnerPanel" unique_id=213794403]
+wait_time = 0.5
+one_shot = true
+
+[node name="CrankSlot" type="StaticBody3D" parent="mega_slot_machine" unique_id=285079316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.3, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("8_3nyli")
+feedback_text = "Insert Cranker"
+key_path = "res://object/item/cranker.tscn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mega_slot_machine/CrankSlot" unique_id=671530233]
+shape = SubResource("BoxShape3D_3nyli")
+
+[node name="CrankerSprite" type="Sprite3D" parent="mega_slot_machine/CrankSlot" unique_id=865307504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33939362, 0, 0.1629801)
+visible = false
+cast_shadow = 0
+offset = Vector2(-16.015, 0)
+flip_h = true
+pixel_size = 0.019
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_3nyli")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=678505012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4000001, 0.8)
 light_color = Color(0.72, 1, 0.77133334, 1)
 light_energy = 2.5
 shadow_enabled = true
+
+[node name="AnnouceTimer" type="Timer" parent="." unique_id=387854592]
+wait_time = 0.5
+one_shot = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=979613328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.2)
+
+[connection signal="freedom_granted" from="." to="." method="_on_freedom_granted"]
+[connection signal="jackpot" from="." to="." method="_on_jackpot"]
+[connection signal="activated" from="mega_slot_machine/gambling-machine_002/Lever" to="." method="_on_lever_activated"]
+[connection signal="request_players_camera_transition" from="mega_slot_machine/CrankSlot" to="." method="_on_crank_slot_request_players_camera_transition"]
+[connection signal="timeout" from="AnnouceTimer" to="." method="_on_annouce_timer_timeout"]
 
 [editable path="mega_slot_machine"]

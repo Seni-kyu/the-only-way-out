@@ -8,10 +8,31 @@
 [ext_resource type="PackedScene" uid="uid://bc6rlw4e7bi00" path="res://object/room/room-simple.tscn" id="6_jotk5"]
 [ext_resource type="PackedScene" uid="uid://7c5gtjlxuebn" path="res://object/room/room-stair.tscn" id="7_vr40t"]
 [ext_resource type="MeshLibrary" uid="uid://c0ie018fm22ui" path="res://mesh-library/funiture-kit.res" id="8_3sd7b"]
+[ext_resource type="ArrayMesh" uid="uid://bat30m7wfq57t" path="res://assets/model/desk.tres" id="8_l0hhb"]
 [ext_resource type="PackedScene" uid="uid://c6wkxyxuqul1f" path="res://object/puzzle-object/mega_slot_machine.tscn" id="9_sol34"]
+[ext_resource type="PackedScene" uid="uid://bkb3rtg8ufxge" path="res://object/item/crate_key.tscn" id="9_ttapd"]
 [ext_resource type="PackedScene" uid="uid://bwrxttbsfk77u" path="res://object/interactive-objects/door/door.tscn" id="10_3c50b"]
 [ext_resource type="PackedScene" uid="uid://bbq8pkjid06t8" path="res://object/interactive-objects/door/double_door.tscn" id="11_fetjp"]
-[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="12_k1mgw"]
+[ext_resource type="ArrayMesh" uid="uid://cbtavvjnxg7ku" path="res://assets/model/mini-arcade/cash-register.tres" id="12_qr418"]
+[ext_resource type="PackedScene" uid="uid://wf7sdgprwif5" path="res://object/interactive-objects/crate.tscn" id="13_mu8vk"]
+[ext_resource type="ArrayMesh" uid="uid://cha6lcxohim1d" path="res://assets/model/mini-arcade/vending-manchine.tres" id="13_s1c6h"]
+[ext_resource type="ArrayMesh" uid="uid://dyxw1ty4pgjb1" path="res://assets/model/mini-arcade/arcade-machine.tres" id="14_s34ny"]
+[ext_resource type="Texture2D" uid="uid://cm5nwq212jy03" path="res://assets/sprite/stain.png" id="15_ttapd"]
+[ext_resource type="ArrayMesh" uid="uid://bnkxhpwbtr8m3" path="res://assets/model/mini-arcade/basketball-game.tres" id="15_ymh6r"]
+[ext_resource type="ArrayMesh" uid="uid://7ah4w6iscaax" path="res://assets/model/mini-arcade/shelf.tres" id="16_0j0i6"]
+[ext_resource type="Texture2D" uid="uid://dpcjbiqbbnblf" path="res://assets/sprite/this-guy-sits-like-golden-freddy.png" id="16_4tfjb"]
+[ext_resource type="FontFile" uid="uid://cpgwr7nu4dc2f" path="res://resource/Slayer movie.ttf" id="16_uhpjq"]
+[ext_resource type="ArrayMesh" uid="uid://coblsearw27nn" path="res://assets/model/mini-arcade/ticket-machine.tres" id="17_vnhsy"]
+[ext_resource type="ArrayMesh" uid="uid://cr3cuconcrpgh" path="res://assets/model/mini-arcade/wheel-prize.tres" id="18_5i4si"]
+[ext_resource type="ArrayMesh" uid="uid://jvn4dy1xl6w4" path="res://assets/model/mini-arcade/dance-machine.tres" id="19_86cp3"]
+[ext_resource type="ArrayMesh" uid="uid://eay3t8mehm4t" path="res://assets/model/mini-arcade/claw-machine.tres" id="20_6tmmp"]
+[ext_resource type="ArrayMesh" uid="uid://bmq6hxsq6fvwo" path="res://assets/model/mini-arcade/air-hockey.tres" id="21_3fdob"]
+[ext_resource type="FontFile" uid="uid://cng5kya5ufw0q" path="res://assets/font/Bonechiller Free.otf" id="23_0j0i6"]
+[ext_resource type="ArrayMesh" uid="uid://hjrll4qudgf7" path="res://assets/model/furniture/toilet.tres" id="23_vnhsy"]
+[ext_resource type="ArrayMesh" uid="uid://k7abtygyjxt0" path="res://assets/model/furniture/sink.tres" id="24_5i4si"]
+[ext_resource type="ArrayMesh" uid="uid://dllffm8hft5f8" path="res://assets/model/furniture/bathroom-mirror.tres" id="25_86cp3"]
+[ext_resource type="Script" uid="uid://m4hjpes5ix2b" path="res://scene/trigger_object1.gd" id="28_s34ny"]
+[ext_resource type="Script" uid="uid://bg8bcx5he4fny" path="res://scene/trigger_object2.gd" id="28_ymh6r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jotk5"]
 render_priority = 0
@@ -25,9 +46,41 @@ next_pass = SubResource("ShaderMaterial_jotk5")
 [sub_resource type="SphereMesh" id="SphereMesh_cnxn5"]
 material = SubResource("StandardMaterial3D_muqyd")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_qr418"]
+size = Vector3(2.268, 1.373148, 1.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6tmmp"]
+size = Vector3(1.26, 1.89, 1.197)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t8g3i"]
+size = Vector3(1.26, 1.89, 1.197)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3fdob"]
+size = Vector3(1.008, 1.8000001, 0.99749744)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x8mih"]
+size = Vector3(1.6380001, 2.016, 2.5515)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmlq3"]
+size = Vector3(1.8224769, 2.394, 2.5830007)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5i4si"]
+size = Vector3(2.016, 2.0160003, 1.008)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnhsy"]
+size = Vector3(2.52, 1.26, 1.7639999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_86cp3"]
+size = Vector3(0.56473327, 0.83879495, 0.7201488)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i8ds5"]
+size = Vector3(1, 3, 1)
+
 [node name="Node3D" type="Node3D" unique_id=1799546827]
 
-[node name="Wall" type="GridMap" parent="." unique_id=1529405553]
+[node name="MainRoom" type="Node3D" parent="." unique_id=438188492]
+
+[node name="Wall" type="GridMap" parent="MainRoom" unique_id=1529405553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 mesh_library = ExtResource("1_sol34")
 cell_size = Vector3(0.5, 3, 0.5)
@@ -39,7 +92,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 8)
 
-[node name="Floor" type="GridMap" parent="." unique_id=938321773]
+[node name="Floor" type="GridMap" parent="MainRoom" unique_id=938321773]
 mesh_library = ExtResource("2_31dbv")
 cell_size = Vector3(1, 3, 1)
 cell_center_x = false
@@ -50,20 +103,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 2, 0)
 
-[node name="Player" parent="." unique_id=427656537 instance=ExtResource("2_c7c3h")]
-transform = Transform3D(0.49999997, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.49999997, 3, 0, 3)
-
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1364406902]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6, 5.9000006, 1.4)
-visible = false
-light_energy = 2.0
-shadow_enabled = true
-shadow_bias = 0.1
-shadow_normal_bias = 10.0
-spot_range = 7.0
-spot_angle = 83.82
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1438351605]
+[node name="SpotLight3D2" type="SpotLight3D" parent="MainRoom" unique_id=1438351605]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.100000024, 5.9000006, -3)
 light_energy = 2.0
 shadow_enabled = true
@@ -71,6 +111,46 @@ shadow_bias = 0.1
 shadow_normal_bias = 10.0
 spot_range = 10.0
 spot_angle = 83.82
+
+[node name="MegaSlotMachine" parent="MainRoom" unique_id=296962307 node_paths=PackedStringArray("door") instance=ExtResource("9_sol34")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3, 0.2, 2.6000001)
+door = NodePath("../Door2")
+
+[node name="Door" parent="MainRoom" unique_id=644674275 instance=ExtResource("10_3c50b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, -3)
+push = true
+key_path = ""
+
+[node name="Door3" parent="MainRoom" unique_id=1615386171 instance=ExtResource("10_3c50b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 3, 4)
+push = true
+feedback_text = "Open Door (Simple Key)"
+
+[node name="Door2" parent="MainRoom" unique_id=1800422666 instance=ExtResource("11_fetjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.5)
+push = true
+feedback_text = "Hit the Exit Jackpot to unlock this door."
+
+[node name="CrateKey" parent="MainRoom" unique_id=1996116106 instance=ExtResource("9_ttapd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.3, 3.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MainRoom" unique_id=2081725023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1.1)
+mesh = ExtResource("8_l0hhb")
+
+[node name="Crate" parent="MainRoom/MeshInstance3D" unique_id=2102306671 instance=ExtResource("13_mu8vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.100000024)
+
+[node name="Player" parent="." unique_id=427656537 instance=ExtResource("2_c7c3h")]
+transform = Transform3D(0.49999997, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.49999997, 3, 0, 3)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1364406902]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 5.9000006, 3.3)
+light_energy = 2.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_normal_bias = 10.0
+spot_angle = 66.18
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=257982315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1)
@@ -93,9 +173,9 @@ cell_center_x = false
 cell_center_y = false
 cell_center_z = false
 data = {
-"cells": PackedInt32Array(3, 4, 25, 1, 4, 25, 65535, 4, 25, 65533, 4, 25, 65554, 65518, 655391, 65554, 65514, 655391, 65552, 65512, 1441823, 65548, 65512, 1441823, 65544, 65512, 1441823, 4, 2, 655391, 4, 6, 655391, 18, 65524, 655391, 18, 65528, 655391, 18, 65532, 655391, 18, 65520, 655391, 18, 65516, 655391, 6, 65512, 1048607, 14, 65512, 1048607, 18, 65513, 655403, 17, 65512, 1048619, 131068, 2, 31, 131068, 6, 31, 131068, 10, 31, 131068, 14, 31, 65536, 16, 1048578, 65540, 12, 42, 65540, 6, 31, 65540, 2, 31, 65542, 16, 1048607, 65546, 16, 1048607, 65550, 16, 1048607, 65554, 65534, 655362, 65554, 6, 655362, 65554, 12, 655391, 65554, 15, 655403, 65553, 16, 1048619, 65554, 65526, 655362, 65554, 65521, 655403, 65538, 65528, 1048607, 131070, 65528, 1048607, 131068, 65526, 655391, 131068, 65522, 655391, 131068, 65518, 655391, 131068, 65514, 655391, 65540, 65512, 1441823, 65536, 65512, 1441823, 131069, 65512, 1441835, 14, 65526, 31, 14, 65522, 31, 10, 65526, 31, 10, 65522, 31, 12, 65518, 1441823, 10, 65519, 43, 6, 0, 1048607, 10, 0, 1048607, 14, 0, 1048607, 17, 0, 1048619, 4, 65532, 655401, 10, 65532, 42, 10, 65517, 43, 10, 65514, 51, 11, 65515, 1048619, 15, 65513, 1441835, 12, 65515, 1048619, 17, 65521, 1441835, 15, 65521, 1441835, 15, 65515, 1048627, 17, 65514, 43, 12, 65513, 1441823, 16, 65513, 1441835, 10, 65512, 1048607, 6, 65527, 1048616, 9, 65527, 1048619, 17, 65515, 1048619, 13, 65516, 43, 13, 65517, 43, 14, 65519, 43, 14, 65516, 43, 14, 65517, 43, 65550, 65522, 31, 65550, 65526, 31, 65552, 65530, 1048607, 65550, 65529, 43, 65550, 65516, 42, 65545, 65530, 1048617, 65549, 65530, 1048619, 65541, 65530, 1048619, 18, 65535, 655403, 65532, 4, 31, 65532, 8, 31, 65532, 2, 31, -65523, 65524, 25, -65525, 65524, 25, 15, 65524, 655385, 17, 65524, 655385)
+"cells": PackedInt32Array(3, 4, 25, 1, 4, 25, 65535, 4, 25, 65533, 4, 25, 65554, 65518, 655391, 65554, 65514, 655391, 65552, 65512, 1441823, 65548, 65512, 1441823, 65544, 65512, 1441823, 4, 2, 655391, 4, 6, 655391, 18, 65524, 655391, 18, 65528, 655391, 18, 65532, 655391, 18, 65520, 655391, 18, 65516, 655391, 6, 65512, 1048607, 14, 65512, 1048607, 18, 65513, 655403, 17, 65512, 1048619, 131068, 2, 31, 131068, 6, 31, 131068, 10, 31, 131068, 14, 31, 65536, 16, 1048578, 65540, 12, 42, 65540, 6, 31, 65540, 2, 31, 65542, 16, 1048607, 65546, 16, 1048607, 65550, 16, 1048607, 65554, 65534, 655362, 65554, 6, 655362, 65554, 12, 655391, 65554, 15, 655403, 65553, 16, 1048619, 65554, 65526, 655362, 65554, 65521, 655403, 65538, 65528, 1048607, 131070, 65528, 1048607, 131068, 65526, 655391, 131068, 65522, 655391, 131068, 65518, 655391, 131068, 65514, 655391, 65540, 65512, 1441823, 65536, 65512, 1441823, 131069, 65512, 1441835, 14, 65526, 31, 14, 65522, 31, 10, 65526, 31, 10, 65522, 31, 12, 65518, 1441823, 10, 65519, 43, 6, 0, 1048607, 10, 0, 1048607, 14, 0, 1048607, 17, 0, 1048619, 4, 65532, 655401, 10, 65532, 42, 10, 65517, 43, 10, 65514, 51, 11, 65515, 1048619, 15, 65513, 1441835, 12, 65515, 1048619, 15, 65515, 1048627, 17, 65514, 43, 12, 65513, 1441823, 16, 65513, 1441835, 10, 65512, 1048607, 6, 65527, 1048616, 9, 65527, 1048619, 17, 65515, 1048619, 13, 65516, 43, 13, 65517, 43, 14, 65519, 43, 14, 65516, 43, 14, 65517, 43, 65550, 65522, 31, 65550, 65526, 31, 65552, 65530, 1048607, 65550, 65529, 43, 65545, 65530, 1048617, 65549, 65530, 1048619, 65541, 65530, 1048619, 18, 65535, 655403, 65532, 4, 31, 65532, 8, 31, 65532, 2, 31, -65523, 65524, 25, -65525, 65524, 25, 15, 65524, 655385, 17, 65524, 655385, 16, 65520, 1441823, 65550, 65517, 40, 65550, 65514, 43, 65550, 65513, 43, 65550, 65520, 43)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="Floor" type="GridMap" parent="Marker3D/StairUp1" unique_id=131083168]
 mesh_library = ExtResource("2_31dbv")
@@ -170,6 +250,286 @@ shadow_enabled = true
 omni_range = 3.969
 
 [node name="Furnitures" type="Node3D" parent="Marker3D/StairUp1" unique_id=230664506]
+
+[node name="CashRegister" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1543756166]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 7.299999, 3.1, 6.6999993)
+mesh = ExtResource("12_qr418")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/CashRegister" unique_id=1101912544]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/CashRegister/StaticBody3D" unique_id=2132133256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.686574, 0)
+shape = SubResource("BoxShape3D_qr418")
+
+[node name="VendingMachine" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=166224481]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 6.899999, 3, -2.4)
+mesh = ExtResource("13_s1c6h")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/VendingMachine" unique_id=242931218]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/VendingMachine/StaticBody3D" unique_id=564502751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.0315001)
+shape = SubResource("BoxShape3D_6tmmp")
+
+[node name="VendingMachine2" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=21429341]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 8.299999, 3, -2.4000003)
+mesh = ExtResource("13_s1c6h")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/VendingMachine2" unique_id=1013071558]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/VendingMachine2/StaticBody3D" unique_id=1048577545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.0315001)
+shape = SubResource("BoxShape3D_6tmmp")
+
+[node name="ArcadeMachine1" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1715473679]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999947, 3.1, -2.2999997)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine1" unique_id=896978886]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine1/StaticBody3D" unique_id=842323025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine2" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1996442478]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999947, 3.1, -1.1999998)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine2" unique_id=1327621133]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine2/StaticBody3D" unique_id=1552691163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine3" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1109918349]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999985, 3.1, -0.09999943)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine3" unique_id=448343823]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine3/StaticBody3D" unique_id=1068343574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine4" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=149140874]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999985, 3.1, 4.2999997)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine4" unique_id=341247998]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine4/StaticBody3D" unique_id=1557947788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine5" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=877186770]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999985, 3.1, 3.2000012)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine5" unique_id=1442692858]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine5/StaticBody3D" unique_id=534476061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine6" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1281090787]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999985, 3.1, 2.000001)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine6" unique_id=932747380]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine6/StaticBody3D" unique_id=1521204869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine7" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1408020065]
+transform = Transform3D(2.3643439e-07, 0, -1, 0, 1, 0, 1, 0, 2.3643439e-07, 6.2999973, 3.1, -4.6)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine7" unique_id=1499461926]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine7/StaticBody3D" unique_id=2112719421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine8" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=399162801]
+transform = Transform3D(2.3643439e-07, 0, -1, 0, 1, 0, 1, 0, 2.3643439e-07, 6.2999973, 3.1, -5.7)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine8" unique_id=1374892616]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine8/StaticBody3D" unique_id=2002555260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine9" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=314939965]
+transform = Transform3D(2.3643439e-07, 0, -1, 0, 1, 0, 1, 0, 2.3643439e-07, 6.2999973, 3.1, -6.7999997)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine9" unique_id=26860403]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine9/StaticBody3D" unique_id=1506629619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine14" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1780630606]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, -1.4000034, 3.1999998, -8.9)
+mesh = ExtResource("17_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine14" unique_id=983899324]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine14/StaticBody3D" unique_id=687739141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8999996, 0.08924866)
+shape = SubResource("BoxShape3D_3fdob")
+
+[node name="ArcadeMachine11" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1014106971]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999966, 3.1, -4.5999994)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine11" unique_id=1030729864]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine11/StaticBody3D" unique_id=130204621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine12" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1677024699]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999966, 3.1, -5.7)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine12" unique_id=1130458292]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine12/StaticBody3D" unique_id=870693025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine13" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=771979052]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 2.5999966, 3.1, -6.799999)
+mesh = ExtResource("14_s34ny")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine13" unique_id=1151457852]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine13/StaticBody3D" unique_id=1231178331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="ArcadeMachine16" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1879349877]
+transform = Transform3D(-1, 0, -1.9272301e-07, 0, 1, 0, 1.9272301e-07, 0, -1, 2.5999966, 3.1, -7.7)
+mesh = ExtResource("18_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine16" unique_id=531923132]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/ArcadeMachine16/StaticBody3D" unique_id=559015288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="BasketBallGame1" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1023483061]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, -0.7000046, 3.1, -4.9999986)
+mesh = ExtResource("15_ymh6r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/BasketBallGame1" unique_id=1216016523]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/BasketBallGame1/StaticBody3D" unique_id=2069826688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0079999, 0.015750885)
+shape = SubResource("BoxShape3D_x8mih")
+
+[node name="BasketBallGame2" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=762707757]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, -0.7000046, 3.1, -6.7999988)
+mesh = ExtResource("15_ymh6r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/BasketBallGame2" unique_id=2198688]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/BasketBallGame2/StaticBody3D" unique_id=951832508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0079999, 0.015750885)
+shape = SubResource("BoxShape3D_x8mih")
+
+[node name="DanceMachine1" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1831569325]
+transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, -0.7000046, 3.1, -11.099998)
+mesh = ExtResource("19_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/DanceMachine1" unique_id=167184826]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/DanceMachine1/StaticBody3D" unique_id=847480288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.197, -1.9073486e-06)
+shape = SubResource("BoxShape3D_gmlq3")
+
+[node name="Shelf1" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=870634512]
+transform = Transform3D(1, 0, 1.05300224e-07, 0, 1, 0, -1.05300224e-07, 0, 1, 5.899994, 3.1, -11.1)
+mesh = ExtResource("16_0j0i6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/Shelf1" unique_id=601643167]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/Shelf1/StaticBody3D" unique_id=1077170277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0080004, 0)
+shape = SubResource("BoxShape3D_5i4si")
+
+[node name="Shelf2" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1248308337]
+transform = Transform3D(1, 0, 1.05300224e-07, 0, 1, 0, -1.05300224e-07, 0, 1, 3.9999943, 3.1, -11.099999)
+mesh = ExtResource("16_0j0i6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/Shelf2" unique_id=586465055]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/Shelf2/StaticBody3D" unique_id=2103676808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0080004, 0)
+shape = SubResource("BoxShape3D_5i4si")
+
+[node name="Shelf3" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=767758418]
+transform = Transform3D(1, 0, 1.05300224e-07, 0, 1, 0, -1.05300224e-07, 0, 1, 1.9999943, 3.1, -11.1)
+mesh = ExtResource("16_0j0i6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/Shelf3" unique_id=1625189849]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/Shelf3/StaticBody3D" unique_id=1175760581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0080004, 0)
+shape = SubResource("BoxShape3D_5i4si")
+
+[node name="Shelf4" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=603441576]
+transform = Transform3D(-1, 0, -1.9272301e-07, 0, 1, 0, 1.9272301e-07, 0, -1, 2.9999962, 3.1, 7.599999)
+mesh = ExtResource("16_0j0i6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/Shelf4" unique_id=294528061]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/Shelf4/StaticBody3D" unique_id=1537027866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0080004, 0)
+shape = SubResource("BoxShape3D_5i4si")
+
+[node name="Shelf5" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=878041162]
+transform = Transform3D(-1, 0, -1.9272301e-07, 0, 1, 0, 1.9272301e-07, 0, -1, 4.999998, 3.1, 7.6)
+mesh = ExtResource("16_0j0i6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/Shelf5" unique_id=2050822448]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/Shelf5/StaticBody3D" unique_id=1468186382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0080004, 0)
+shape = SubResource("BoxShape3D_5i4si")
+
+[node name="DanceMachine3" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=185935240]
+transform = Transform3D(6.1588835e-08, 0, -1, 0, 1, 0, 1, 0, 6.1588835e-08, 5.999996, 3.1, -8.1)
+mesh = ExtResource("20_6tmmp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/DanceMachine3" unique_id=1837060757]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/DanceMachine3/StaticBody3D" unique_id=2014976433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9450002, 0.031499863)
+shape = SubResource("BoxShape3D_t8g3i")
+
+[node name="AirHockey1" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=1464900928]
+transform = Transform3D(-0.905, 0, -1.366512e-07, 0, 0.905, 0, 1.366512e-07, 0, -0.905, 6.299999, 3.1, 1)
+mesh = ExtResource("21_3fdob")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/AirHockey1" unique_id=95974107]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/AirHockey1/StaticBody3D" unique_id=328607772]
+transform = Transform3D(0.99999994, 0, 7.1054274e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 0.99999994, 0, 0.6300001, 0)
+shape = SubResource("BoxShape3D_vnhsy")
+
+[node name="AirHockey2" type="MeshInstance3D" parent="Marker3D/StairUp1/Furnitures" unique_id=757155644]
+transform = Transform3D(-0.905, 0, -1.366512e-07, 0, 0.905, 0, 1.366512e-07, 0, -0.905, 6.299999, 3.1, 3.7999997)
+mesh = ExtResource("21_3fdob")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairUp1/Furnitures/AirHockey2" unique_id=1135035305]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairUp1/Furnitures/AirHockey2/StaticBody3D" unique_id=1343160935]
+transform = Transform3D(0.99999994, 0, 7.1054274e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 0.99999994, 0, 0.6300001, 0)
+shape = SubResource("BoxShape3D_vnhsy")
 
 [node name="ConnectMarkers" type="Node3D" parent="Marker3D/StairUp1" unique_id=243124343]
 
@@ -316,6 +676,196 @@ spot_angle = 75.0
 
 [node name="Furnitures" type="Node3D" parent="Marker3D/StairDown2" unique_id=1402352878]
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1026033141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -2.9, 5)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D" unique_id=564203897]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D/StaticBody3D" unique_id=882574502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1721480383]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.2, -2.9, 9.4)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D4" unique_id=938069623]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D4/StaticBody3D" unique_id=1173317063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1030677764]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.2, -2.9, 9.4)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D5" unique_id=1526386788]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D5/StaticBody3D" unique_id=1631878056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=384074602]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.2, -2.9, 9.4)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D6" unique_id=1364295674]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D6/StaticBody3D" unique_id=252156677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=275783915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9999995, -2.9, 5.0000005)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D2" unique_id=931139366]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D2/StaticBody3D" unique_id=301309942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1329629012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -2.9, 5)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D3" unique_id=1363135908]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D3/StaticBody3D" unique_id=1623768812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=820251997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -2.9, -0.99999976)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D7" unique_id=1293445891]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D7/StaticBody3D" unique_id=1367704539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1866528638]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.199999, -2.9, 3.3999991)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D8" unique_id=907703977]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D8/StaticBody3D" unique_id=261430779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=783477271]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.1999993, -2.9, 3.3999999)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D9" unique_id=195363159]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D9/StaticBody3D" unique_id=1508651441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=680453289]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.1999993, -2.9, 3.3999996)
+mesh = ExtResource("24_5i4si")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D10" unique_id=502340003]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D10/StaticBody3D" unique_id=1178666981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1272269754]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.1999984, -1.7289379, 3.3999996)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D11" unique_id=1311617893]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D11/StaticBody3D" unique_id=582674979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1429630017]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.199998, -1.7289379, 3.3999999)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D14" unique_id=569642317]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D14/StaticBody3D" unique_id=32789217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1727217988]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.199997, -1.7289379, 3.4)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D15" unique_id=664761360]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D15/StaticBody3D" unique_id=1646867738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=410839183]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.199997, -1.7289379, 9.4)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D16" unique_id=649912210]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D16/StaticBody3D" unique_id=231197845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=469904777]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.1999965, -1.7289379, 9.4)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D17" unique_id=906498974]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D17/StaticBody3D" unique_id=672300799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=403600609]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.199996, -1.7289379, 9.400001)
+mesh = ExtResource("25_86cp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D18" unique_id=1377000777]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D18/StaticBody3D" unique_id=1130564812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=1616399680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.999999, -2.9, -1.0000002)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D12" unique_id=1893670860]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D12/StaticBody3D" unique_id=267789814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Marker3D/StairDown2/Furnitures" unique_id=783944226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9999986, -2.9, -1.0000002)
+mesh = ExtResource("23_vnhsy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D13" unique_id=897930424]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/StairDown2/Furnitures/MeshInstance3D13/StaticBody3D" unique_id=1464341023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41939735, -0.13992548)
+shape = SubResource("BoxShape3D_86cp3")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Marker3D/StairDown2" unique_id=566322475]
+transform = Transform3D(-3.0908588e-08, 1, 3.527816e-07, -1, -3.0908623e-08, 1.4901158e-07, 1.4901163e-07, -3.527816e-07, 1, -9.891871, -2.2439106, 7.153966)
+cast_shadow = 0
+pixel_size = 0.018
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
 [node name="ConnectMarkers" type="Node3D" parent="Marker3D/StairDown2" unique_id=424313826]
 
 [node name="Marker3D" type="Marker3D" parent="Marker3D/StairDown2/ConnectMarkers" unique_id=1142737456]
@@ -323,6 +873,75 @@ transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, 2.00
 
 [node name="Marker3D2" type="Marker3D" parent="Marker3D/StairDown2/ConnectMarkers" unique_id=889108902]
 transform = Transform3D(-1.1722511e-07, 0, -1, 0, 1, 0, 1, 0, -1.1722511e-07, -1.999999, -2.9999998, 7)
+
+[node name="Label3D" type="Label3D" parent="Marker3D/StairDown2" unique_id=724164936]
+transform = Transform3D(3.1786527e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 3.1786527e-08, -9.893834, -1.4000001, 7.199999)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "You guys keep
+pee-pee-poo-poo
+on the the wall
+so I get rid of it >:C"
+font = ExtResource("23_0j0i6")
+font_size = 34
+outline_size = 0
+line_spacing = -5.99
+
+[node name="Label3D2" type="Label3D" parent="Marker3D/StairDown2" unique_id=122298444]
+transform = Transform3D(0.9961947, -0.08715574, -1.5212805e-08, 0.08715574, 0.9961947, -1.558466e-08, 1.6513212e-08, 1.4199473e-08, 1, -8.693832, -0.7000001, -1.8981836)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "Have you guy ever
+thought about these toilet
+being place too close to
+eachother?"
+font = ExtResource("23_0j0i6")
+font_size = 29
+outline_size = 0
+line_spacing = -5.99
+
+[node name="Label3D3" type="Label3D" parent="Marker3D/StairDown2" unique_id=1805561397]
+transform = Transform3D(0.9961947, 0.08715576, -1.5212805e-08, -0.08715576, 0.9961947, 1.5584664e-08, 1.6513212e-08, -1.4199476e-08, 1, -7.33667, -1.0749922, -1.8981841)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "Right? As if there was
+never a wall before."
+font = ExtResource("23_0j0i6")
+font_size = 29
+outline_size = 0
+line_spacing = -5.99
+
+[node name="Label3D4" type="Label3D" parent="Marker3D/StairDown2" unique_id=737006097]
+transform = Transform3D(0.9995639, -0.029530257, -1.581526e-08, 0.029530257, 0.9995639, -5.2804223e-09, 1.5964304e-08, 4.8110897e-09, 1, -8.324989, -1.4841983, -1.8981841)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "Not just a wall. It's also seem like these
+toilet don't even have a lid."
+font = ExtResource("23_0j0i6")
+font_size = 29
+outline_size = 0
+line_spacing = -5.99
+
+[node name="Label3D5" type="Label3D" parent="Marker3D/StairDown2" unique_id=713894110]
+transform = Transform3D(1, 2.2351744e-08, -1.589325e-08, -2.2351742e-08, 1, 4.440892e-15, 1.589325e-08, -3.6415615e-15, 1, -7.9032855, -1.8002337, -1.8981841)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "why are we write message on the wall, guys?
+"
+font = ExtResource("23_0j0i6")
+font_size = 29
+outline_size = 0
+line_spacing = -5.99
 
 [node name="Hallway2" type="Node3D" parent="Marker3D" unique_id=530532954]
 transform = Transform3D(-1, 0, 1.6093648e-07, 0, 1, 0, -1.6093648e-07, 0, -1, 8, -2.3999999, 12)
@@ -389,14 +1008,146 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1.99
 [node name="SimpleRoom" parent="Marker3D" unique_id=1236509816 instance=ExtResource("6_jotk5")]
 transform = Transform3D(-1.907388e-07, 0, -1, 0, 1, 0, 1, 0, -1.907388e-07, 6.000002, -2.3999996, 3)
 
-[node name="MegaSlotMachine" parent="." unique_id=296962307 instance=ExtResource("9_sol34")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3, 0.2, 2.6000001)
+[node name="Sprite3D" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=519698029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999986, 0.10936405, 9)
+pixel_size = 0.0455
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
 
-[node name="Door" parent="." unique_id=644674275 instance=ExtResource("10_3c50b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, -3)
+[node name="Sprite3D8" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=1427196244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1937838, 0.10936405, 9)
+pixel_size = 0.0455
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
 
-[node name="Door2" parent="." unique_id=1800422666 instance=ExtResource("11_fetjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.5)
+[node name="Sprite3D2" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=151619698]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.8142295, 0.10936405, 9.176357)
+pixel_size = 0.0455
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
 
-[node name="Item" parent="." unique_id=1996116106 instance=ExtResource("12_k1mgw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+[node name="Sprite3D3" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=720336461]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.1227622, 0.10936405, 7.4711943)
+pixel_size = 0.0345
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=1493550068]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.21864557, 0.10936405, 7.66658)
+pixel_size = 0.026
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D10" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=1754353041]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.3155532, 0.10936405, 9.029617)
+pixel_size = 0.049
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=2108855534]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.88335276, 0.10936405, 7.721069)
+pixel_size = 0.0495
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=686620005]
+transform = Transform3D(1.4901163e-07, -2.2164743e-07, 1, -1, -3.0908623e-08, 1.4901158e-07, 3.0908595e-08, -1, -2.2164743e-07, -2.2224689, 0.6255929, 9.82107)
+pixel_size = 0.026
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D11" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=464484574]
+transform = Transform3D(-0.8660254, -2.3296076e-07, 0.5000001, -0.5000001, 1.1313347e-08, -0.8660254, 1.9609327e-07, -1, -1.2627805e-07, -1.4069366, 0.12559286, 9.82107)
+pixel_size = 0.026
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=526825198]
+transform = Transform3D(1.4901163e-07, -2.2164743e-07, 1, -1, -3.0908623e-08, 1.4901158e-07, 3.0908595e-08, -1, -2.2164743e-07, -3.515537, 0.6255929, 9.821071)
+pixel_size = 0.044
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=1831554186]
+transform = Transform3D(-3.0908602e-08, 1, 1.7793603e-07, -1, -3.0908623e-08, 1.4901158e-07, 1.4901161e-07, -1.7793603e-07, 1, -3.8820064, 0.6255929, 9.721071)
+pixel_size = 0.044
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_ttapd")
+
+[node name="Sprite3D12" type="Sprite3D" parent="Marker3D/SimpleRoom" unique_id=2059010995]
+transform = Transform3D(-0.86602545, 0, 0.49999994, 0, 1, 0, -0.49999994, 0, -0.86602545, -2.2918143, 0.7255929, 8.791648)
+pixel_size = 0.008
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_4tfjb")
+
+[node name="Label3D" type="Label3D" parent="Marker3D/SimpleRoom" unique_id=1394316696]
+transform = Transform3D(-0.99999994, 0, -1.1924854e-08, 0, 1, 0, 1.1924854e-08, 0, -0.99999994, -0.4999981, 1.6, 9.799999)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+text = "WE ARE 
+ALREADY
+DEAD"
+font = ExtResource("16_uhpjq")
+font_size = 95
+outline_size = 0
+line_spacing = 52.425
+
+[node name="Area3D" type="Area3D" parent="Marker3D/SimpleRoom" unique_id=1158862349 node_paths=PackedStringArray("corpse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 4.2)
+script = ExtResource("28_ymh6r")
+corpse = NodePath("../Sprite3D12")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/SimpleRoom/Area3D" unique_id=691975203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_i8ds5")
+
+[node name="Area3D2" type="Area3D" parent="Marker3D/SimpleRoom" unique_id=1620838853 node_paths=PackedStringArray("blood_label")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.1, 11.5)
+script = ExtResource("28_s34ny")
+blood_label = NodePath("../Label3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/SimpleRoom/Area3D2" unique_id=872560122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_i8ds5")
+
+[connection signal="body_entered" from="Marker3D/SimpleRoom/Area3D" to="Marker3D/SimpleRoom/Area3D" method="_on_body_entered"]
+[connection signal="body_entered" from="Marker3D/SimpleRoom/Area3D2" to="Marker3D/SimpleRoom/Area3D2" method="_on_body_entered"]
+
+[editable path="Marker3D/SimpleRoom"]

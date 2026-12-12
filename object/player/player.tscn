@@ -14,7 +14,7 @@ point_count = 3
 render_priority = -128
 shader = ExtResource("2_pygg5")
 shader_parameter/color_gradient = ExtResource("4_3e465")
-shader_parameter/pixelation = 0.0050000002375
+shader_parameter/pixelation = 0.002000000095
 
 [sub_resource type="SphereMesh" id="SphereMesh_i8ds5"]
 material = SubResource("ShaderMaterial_if2d1")
@@ -23,7 +23,7 @@ height = 0.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8ds5"]
 radius = 0.3
-height = 1.3738828
+height = 1.8358672
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3e465"]
 radius = 0.3
@@ -32,10 +32,12 @@ height = 0.800125
 [node name="Player" type="CharacterBody3D" unique_id=427656537]
 collision_mask = 15
 floor_max_angle = 1.3962634
+floor_snap_length = 1.0
 script = ExtResource("1_3e465")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=515126064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
 
 [node name="Flashlight" type="SpotLight3D" parent="Camera3D" unique_id=1384397706]
 light_energy = 2.0
@@ -59,7 +61,7 @@ collide_with_areas = true
 script = ExtResource("5_pygg5")
 
 [node name="NormalCollsion" type="CollisionShape3D" parent="." unique_id=1917394294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6869414, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9179336, 0)
 shape = SubResource("CapsuleShape3D_i8ds5")
 
 [node name="CrouchCollsion" type="CollisionShape3D" parent="." unique_id=907205113]
@@ -74,8 +76,11 @@ target_position = Vector3(0, 0.6, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 light_energy = 0.5
-omni_range = 2.0
+omni_range = 3.0
 
 [node name="CrouchTimer" type="Timer" parent="." unique_id=1126721896]
 wait_time = 0.25
 one_shot = true
+
+[connection signal="interactive_object_detected" from="Camera3D/InteractDetector" to="." method="_on_interact_detector_interactive_object_detected"]
+[connection signal="item_object_detected" from="Camera3D/InteractDetector" to="." method="_on_interact_detector_item_object_detected"]

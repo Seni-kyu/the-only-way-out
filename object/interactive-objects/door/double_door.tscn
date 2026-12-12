@@ -8,6 +8,7 @@ size = Vector3(0.2, 2.2, 1)
 
 [node name="Door" unique_id=644674275 node_paths=PackedStringArray("left_door") instance=ExtResource("1_b2e4b")]
 left_door = NodePath("MeshInstance3D2")
+key_path = ":D"
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=87986057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.45)
@@ -18,6 +19,14 @@ shape = SubResource("BoxShape3D_4unkc")
 
 [node name="MeshInstance3D" parent="." index="3" unique_id=1484906415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="Lock" parent="MeshInstance3D" index="1" unique_id=1801657742]
+transform = Transform3D(-8.742278e-08, 0, 1, 0, 1.8, 0, -2, 0, -4.371139e-08, 0.14, 0.8, 0.9)
+visible = true
+
+[node name="Lock2" parent="MeshInstance3D" index="2" unique_id=779769454]
+transform = Transform3D(-8.742278e-08, 0, 1, 0, 1.8, 0, -2, 0, -4.371139e-08, -0.14, 0.8, 0.9)
+visible = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="4" unique_id=398936770]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.9)

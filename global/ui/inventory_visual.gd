@@ -4,6 +4,8 @@ class_name InventoryVisual
 @export var type: Item.TYPE = Item.TYPE.UNASSIGN
 @export var slot_list: Array[TextureRect]
 
+@onready var item_name_label: Label = $Label
+
 signal request_use_item(item_type: Item.TYPE, id: String)
 
 const BORDER_SELECTED = preload("res://assets/sprite/border-selected.png")
@@ -36,6 +38,7 @@ var cursor_slot: int = -1:
 		elif value > slot_list.size() -1:
 			value = 0
 		cursor_slot = value
+		item_name_label.text = _get_item_name(slot_list[cursor_slot])
 		_set_slot_selection(cursor_slot, true)
 
 func _ready() -> void:
@@ -56,7 +59,6 @@ func _input(event: InputEvent) -> void:
 		elif Input.is_action_just_pressed("move_right"):
 			cursor_slot += 1
 		elif Input.is_action_just_pressed("action_interact"):
-			print(Inventory.get_item_id(type, cursor_slot))
 			request_use_item.emit(type, Inventory.get_item_id(type, cursor_slot))
 			
 
@@ -70,22 +72,16 @@ func set_selection(value: bool) -> void:
 func _create_item_visual(slot_idx: int, item_name: String, sprite: CompressedTexture2D) -> void:
 	var slot: TextureRect = slot_list[slot_idx]
 	var new_texture_rect: TextureRect = TextureRect.new()
+	slot.add_child(new_texture_rect)
 	new_texture_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	new_texture_rect.custom_minimum_size = slot.custom_minimum_size
+	new_texture_rect.custom_minimum_size = Vector2(20.0, 20.0)
 	new_texture_rect.texture = sprite
-	new_texture_rect.anchor_right = 1.0
-	new_texture_rect.anchor_bottom = 1.0
-	new_texture_rect.offset_left = SLOT_BOX_BORDER_SIDE
-	new_texture_rect.offset_top = SLOT_BOX_BORDER_SIDE
-	new_texture_rect.offset_right = -SLOT_BOX_BORDER_SIDE
-	new_texture_rect.offset_bottom = -SLOT_BOX_BORDER_SIDE
-	new_texture_rect.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	new_texture_rect.grow_vertical = Control.GROW_DIRECTION_BOTH
+	new_texture_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	#new_texture_rect.size = Vector2(20.0, 20.0)
+	new_texture_rect.position = Vector2(2.0, 2.0)
 	new_texture_rect.name = item_name
 	item_name_list[slot_idx] = item_name
 	item_visual_list[slot_idx] = new_texture_rect
-	
-	slot.add_child(new_texture_rect)
 
 func _create_label_visual(slot_idx: int, quantity: int) -> void:
 	var slot: TextureRect = slot_list[slot_idx]
@@ -94,19 +90,15 @@ func _create_label_visual(slot_idx: int, quantity: int) -> void:
 		return
 	var new_label: Label = Label.new()
 	new_label.label_settings = GlobalUi.get_default_label_setting()
+	item_visual_list[slot_idx].add_child(new_label)
 	new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	new_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	new_label.anchor_bottom = 1.0
-	new_label.offset_left = SLOT_BOX_BORDER_SIDE
-	new_label.offset_top = SLOT_BOX_BORDER_SIDE
-	new_label.offset_right = -SLOT_BOX_BORDER_SIDE
-	new_label.offset_bottom = -SLOT_BOX_BORDER_SIDE
-	new_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	new_label.grow_vertical = Control.GROW_DIRECTION_BOTH
+	new_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	new_label.size = Vector2(20.0, 20.0)
 	new_label.text = str(quantity)
+	new_label.visible = quantity > 1
 	label_list[slot_idx] = new_label
 	item_quantity_list[slot_idx] = quantity
-	item_visual_list[slot_idx].add_child(new_label)
 
 func _remove_item(slot_idx: int) -> void:
 	var slot: TextureRect = slot_list[slot_idx]
@@ -122,11 +114,11 @@ func _remove_item(slot_idx: int) -> void:
 func _has_item(slot: TextureRect) -> bool:
 	return slot.get_child_count() > 0
 
-func _get_item_name(slot: TextureRect) -> TextureRect:
+func _get_item_name(slot: TextureRect) -> String:
 	if _has_item(slot):
-		return slot.get_child(0)
+		return slot.get_child(0).name
 	else:
-		return null
+		return "empty"
 
 func _set_slot_selection(slot_idx: int, is_selected: bool) -> void:
 	slot_list[slot_idx].texture = BORDER_SELECTED if is_selected else BORDER
@@ -140,6 +132,7 @@ func _clear_all_selection() -> void:
 func _state_idle() -> void:
 	cursor_slot = -1
 	_clear_all_selection()
+	item_name_label.text = "Keys"
 
 func _state_selection() -> void:
 	cursor_slot = 0
@@ -155,9 +148,10 @@ func _on_item_changed(
 	var slot: TextureRect = slot_list[slot_idx]
 	var item_added: bool = false
 	if _has_item(slot):
-		if _get_item_name(slot).name == item_name:
+		if _get_item_name(slot) == item_name:
 			item_quantity_list[slot_idx] = quantity
 			label_list[slot_idx].text = str(quantity)
+			label_list[slot_idx].visible = quantity > 1
 			if quantity <= 0:
 				_remove_item(slot_idx)
 	else:

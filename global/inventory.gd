@@ -3,7 +3,7 @@ extends Node
 signal key_items_changed(slot_idx: int, item_name: String, sprite: CompressedTexture2D, quantity: int)
 signal consumable_items_changed(slot_idx: int, item_name: String, sprite: CompressedTexture2D, quantity: int)
 signal invalid_item_type_changed(slot_idx: int, item_name: String, sprite: CompressedTexture2D, quantity: int)
-signal item_used(slot_idx: int, item_name: String, sprite: CompressedTexture2D, quantity: int)
+signal item_used(item_type: Item.TYPE, id: String)
 
 const KEYS = "keys"
 const CONSUMABLE = "consumables"
@@ -40,20 +40,24 @@ func try_add_item(
 	item_type: Item.TYPE,
 	item_name: String,
 	sprite: CompressedTexture2D,
-	quantity: int
+	quantity: int,
+	stackable: bool = false
 ) -> bool:
 	var type: String = _get_type_name(item_type)
-	var items: Array = inventory[type]
-	for i in items.size():
-		if not items[i].is_empty():
-			if items[i][NAME] == item_name:
-				items[i][QUANTITY] += quantity
-				_get_signal_type(item_type).emit(i, item_name, sprite, items[i][QUANTITY])
-				if items[i][QUANTITY] <= 0:
+	var slots: Array = inventory[type]
+	#var added_up: bool = false
+	for i in slots.size():
+		if not slots[i].is_empty():
+			if slots[i][NAME] == item_name and (stackable or quantity < 0):
+				slots[i][QUANTITY] += quantity
+				_get_signal_type(item_type).emit(i, item_name, sprite, slots[i][QUANTITY])
+				if slots[i][QUANTITY] <= 0:
 					remove_item(item_type, i)
 				return true
-		else:
-			items[i] = {
+			continue
+	for i in slots.size():
+		if slots[i].is_empty():
+			slots[i] = {
 				NAME : item_name,
 				SPRITE: sprite,
 				QUANTITY: quantity
@@ -133,12 +137,4 @@ func _get_signal_type_by_name(type_name: String) -> Signal:
 # Signal
 
 func _on_item_used(item_type: Item.TYPE, id: String) -> void:
-	if id == "": 
-		item_used.emit("")
-		return
-	for group in inventory:
-		for items in inventory[group]:
-			if items.get(NAME, "") == id:
-				item_used.emit(items.get(NAME, ""))
-				try_add_item(item_type, id, null, -1)
-				return
+	item_used.emit(item_type, id)

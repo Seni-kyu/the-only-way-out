@@ -13,7 +13,7 @@ class_name Player
 signal state_changed(new_state: STATE)
 signal stamina_disabled
 signal stamina_restored
-signal item_used(item_name: String)
+#signal item_used(item_name: String)
 
 const MOVE_SPEED: float =  4.0
 const STAMINA_DRAIN_SPEED: float = 2.0
@@ -25,7 +25,8 @@ enum STATE {
 	RUN,
 	CROUCH,
 	CROUCH_WALKING,
-	KEYS_SELECTING
+	KEYS_SELECTING,
+	CUTSCENE
 }
 var state: STATE = STATE.IDLE:
 	set(value):
@@ -37,7 +38,8 @@ var state: STATE = STATE.IDLE:
 			_state_run,
 			_state_crouch,
 			_state_crouch_walking,
-			_state_keys_selection
+			_state_keys_selection,
+			_state_cutscene,
 		][state].call()
 		state_changed.emit(state)
 
@@ -66,9 +68,9 @@ func _ready() -> void:
 
 	GlobalUi.toggle_camera_state()
 
-	Inventory.item_used.connect(func(id: String):
+	Inventory.item_used.connect(func(item_type: Item.TYPE, id: String):
 		if ask_for_key_object:
-			ask_for_key_object.try_key(self, id)
+			ask_for_key_object.try_key(self, item_type, id)
 	)
 
 	flashlight.state_changed.connect(_on_flashlight_state_changed)
@@ -78,14 +80,19 @@ func _ready() -> void:
 	interact_detector.request_pick_up_item.connect(_on_item_pick_up_requested)
 
 func _input(event: InputEvent) -> void:
+	if state == STATE.CUTSCENE: return
 	if event is InputEventKey:
 		if Input.is_action_just_pressed("ui_cancel"):
-			GlobalUi.toggle_camera_state()
+			if state == STATE.KEYS_SELECTING:
+				state = STATE.IDLE
+			else:
+				GlobalUi.toggle_camera_state()
 		elif Input.is_action_just_pressed("action_flashlight"):
 			flashlight.toggle()
 	
 	if event is InputEventMouseMotion:
 		if state == STATE.KEYS_SELECTING: return
+		if state == STATE.CUTSCENE: return
 		if not GlobalUi.is_camera_lock(): return
 		rotation_degrees.y -= event.relative.x * 0.5
 		camera.rotation_degrees.x -= event.relative.y * 0.5
@@ -99,6 +106,7 @@ func _input(event: InputEvent) -> void:
 			toggle_crouch()
 
 func _process(delta: float) -> void:
+	if state == STATE.CUTSCENE: return
 	if state == STATE.RUN: stamina -= STAMINA_DRAIN_SPEED * delta
 	if stamina <= 0.0:
 		stamina_overused = true
@@ -108,10 +116,11 @@ func _process(delta: float) -> void:
 		stamina_restored.emit()
 
 func _physics_process(delta: float) -> void:
+	if state == STATE.CUTSCENE: return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if state == STATE.KEYS_SELECTING: return
+	if state in [STATE.KEYS_SELECTING]: return
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)
 	var speed: float = MOVE_SPEED
@@ -168,7 +177,10 @@ func _state_crouch_walking() -> void:
 	GlobalUi.play_camera_bouncing(camera, Vector3(0.0, 0.6, 0.0), 0.5)
 
 func _state_keys_selection() -> void:
-	GlobalUi.play_camera_to_position(camera, Vector3(0.0, 1.5, 0.0))
+	GlobalUi.play_camera_to_position(camera, Vector3(0.0, camera.position.y, 0.0))
+
+func _state_cutscene() -> void:
+	pass
 
 # Signal
 
@@ -176,6 +188,8 @@ func _on_state_changed(_new_state: STATE) -> void:
 	default_collsion.disabled = is_crouching()
 	crouch_collsion.disabled = not is_crouching()
 	Inventory.visual.set_selection(_new_state == STATE.KEYS_SELECTING)
+	interact_detector.collide_with_areas = state != STATE.CUTSCENE
+	interact_detector.collide_with_bodies = state != STATE.CUTSCENE
 
 func _on_flashlight_state_changed(new_state: Flashlight.STATE) -> void:
 	match new_state:
@@ -188,6 +202,16 @@ func _on_object_trigger_requested(object: InteractiveObject) -> void:
 	object.action(self)
 
 func _on_item_pick_up_requested(object: Item) -> void:
-	Inventory.try_add_item(object.type, object.id, object.sprite.texture, 1)
+	#Inventory.try_add_item(object.type, object.id, object.sprite.texture, 1)
 	object.pick_up()
-	GlobalUi.hide_interact_feedback()
+	if interact_detector.is_colliding(): 
+		if interact_detector.interactive_object:
+			interact_detector.interactive_object_detected.emit(interact_detector.interactive_object)
+		elif interact_detector.interactive_object:
+			interact_detector.item_object_detected.emit(interact_detector.interactive_object)
+
+func _on_interact_detector_interactive_object_detected(object: InteractiveObject) -> void:
+	GlobalUi.show_interact_feedback(object.feedback_text)
+
+func _on_interact_detector_item_object_detected(object: Item) -> void:
+	GlobalUi.show_interact_feedback("Pick up %s" % object.item_name)
