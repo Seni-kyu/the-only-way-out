@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dcwqukvc07nj2"]
+
+[ext_resource type="Script" uid="uid://d1v8urm2gpu0y" path="res://object/player/player.gd" id="1_3e465"]
+[ext_resource type="Shader" uid="uid://cgiq3gmeob5rg" path="res://shader/gameboy_filter.gdshader" id="2_pygg5"]
+[ext_resource type="Script" uid="uid://cnjvb24my832g" path="res://object/player/flashlight.gd" id="3_kymf3"]
+[ext_resource type="Texture2D" uid="uid://5b21f6q6b1ht" path="res://shader/gameboy_gradient_texture.tres" id="4_3e465"]
+[ext_resource type="Script" uid="uid://2su3n1t5d3rk" path="res://object/player/interact_detector.gd" id="5_pygg5"]
+
+[sub_resource type="Curve" id="Curve_3e465"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6134021, 0.68539333), -1.6953793, -1.6953793, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if2d1"]
+render_priority = -128
+shader = ExtResource("2_pygg5")
+shader_parameter/color_gradient = ExtResource("4_3e465")
+shader_parameter/pixelation = 0.002000000095
+
+[sub_resource type="SphereMesh" id="SphereMesh_i8ds5"]
+material = SubResource("ShaderMaterial_if2d1")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8ds5"]
+radius = 0.3
+height = 1.8358672
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3e465"]
+radius = 0.3
+height = 0.800125
+
+[node name="Player" type="CharacterBody3D" unique_id=427656537]
+collision_mask = 15
+floor_max_angle = 1.3962634
+floor_snap_length = 1.0
+script = ExtResource("1_3e465")
+has_flashlight = null
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=515126064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera3D" unique_id=1384397706]
+visible = false
+light_energy = 2.0
+spot_range = 7.5
+spot_attenuation = 0.41
+spot_angle = 30.0
+script = ExtResource("3_kymf3")
+brightness_graph = SubResource("Curve_3e465")
+
+[node name="GameBoyFilter" type="MeshInstance3D" parent="Camera3D" unique_id=765257393]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_i8ds5")
+
+[node name="InteractDetector" type="RayCast3D" parent="Camera3D" unique_id=1153942674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+target_position = Vector3(0, 0, -2)
+collision_mask = 6
+collide_with_areas = true
+script = ExtResource("5_pygg5")
+
+[node name="NormalCollsion" type="CollisionShape3D" parent="." unique_id=1917394294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9179336, 0)
+shape = SubResource("CapsuleShape3D_i8ds5")
+
+[node name="CrouchCollsion" type="CollisionShape3D" parent="." unique_id=907205113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4000625, 0)
+shape = SubResource("CapsuleShape3D_3e465")
+
+[node name="CrouchCollisionDetector" type="RayCast3D" parent="." unique_id=1672517157]
+transform = Transform3D(0.9861812, 0.017068423, -0.1647887, 0.16466594, 0.008372501, 0.9863138, 0.018214531, -0.9998193, 0.0054462138, 0, 1, 0.3)
+target_position = Vector3(0, 0.6, 0)
+
+[node name="SurroundLight" type="OmniLight3D" parent="." unique_id=1723044690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_energy = 0.5
+omni_range = 3.0
+
+[node name="CrouchTimer" type="Timer" parent="." unique_id=1126721896]
+wait_time = 0.25
+one_shot = true
+
+[node name="FootStepTimer" type="Timer" parent="." unique_id=102389516]
+one_shot = true
+
+[connection signal="interactive_object_detected" from="Camera3D/InteractDetector" to="." method="_on_interact_detector_interactive_object_detected"]
+[connection signal="item_object_detected" from="Camera3D/InteractDetector" to="." method="_on_interact_detector_item_object_detected"]
+[connection signal="timeout" from="FootStepTimer" to="." method="_on_foot_step_timer_timeout"]

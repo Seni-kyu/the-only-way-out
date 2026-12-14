@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://vkes6pvfius1"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_0khe0"]
+[ext_resource type="Texture2D" uid="uid://cxg2nac8r23ab" path="res://assets/sprite/heart key.png" id="2_wkd6b"]
+
+[node name="HeartKey" unique_id=1996116106 instance=ExtResource("1_0khe0")]
+item_name = "Heart Key"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_wkd6b")

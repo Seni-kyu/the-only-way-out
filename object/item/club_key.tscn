@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c08ovd485en4j"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_mau5d"]
+[ext_resource type="Texture2D" uid="uid://810joh2nsxjd" path="res://assets/sprite/club key.png" id="2_kpnmb"]
+
+[node name="ClubKey" unique_id=1996116106 instance=ExtResource("1_mau5d")]
+item_name = "Club Key"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_kpnmb")

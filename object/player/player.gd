@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Player
 
+@export var has_flashlight: bool = false
+
 @onready var camera: Camera3D = $Camera3D
 @onready var flashlight: Flashlight = $Camera3D/Flashlight
 @onready var interact_detector: InteractDectector = $Camera3D/InteractDetector
@@ -9,6 +11,7 @@ class_name Player
 @onready var crouch_collsion: CollisionShape3D = $CrouchCollsion
 @onready var crouch_collision_detector: RayCast3D = $CrouchCollisionDetector
 @onready var crouch_timer: Timer = $CrouchTimer
+@onready var foot_step_timer: Timer = $FootStepTimer
 
 signal state_changed(new_state: STATE)
 signal stamina_disabled
@@ -28,10 +31,12 @@ enum STATE {
 	KEYS_SELECTING,
 	CUTSCENE
 }
-var state: STATE = STATE.IDLE:
+var state: STATE = STATE.CUTSCENE:
 	set(value):
 		if state == value: return
 		state = value
+		if value not in [STATE.KEYS_SELECTING, STATE.CUTSCENE]:
+			previous_state = value
 		[
 			_state_idle,
 			_state_walk,
@@ -42,6 +47,7 @@ var state: STATE = STATE.IDLE:
 			_state_cutscene,
 		][state].call()
 		state_changed.emit(state)
+var previous_state: STATE = STATE.IDLE
 
 var speed_multiply: float = 1.25
 var stamina_max: float = 10.0:
@@ -59,6 +65,7 @@ var can_toggle_crouch: bool = true:
 		if not can_toggle_crouch:
 			crouch_timer.start()
 var ask_for_key_object: InteractiveObject
+var footstep_sound_player: AudioStreamPlayer
 
 func _ready() -> void:
 	stamina_max = stamina_max
@@ -66,29 +73,33 @@ func _ready() -> void:
 
 	crouch_timer.timeout.connect(func(): can_toggle_crouch = true)
 
-	GlobalUi.toggle_camera_state()
+	GlobalUi.state_changed.connect(_on_global_ui_state_changed)
+	#GlobalUi.toggle_camera_state()
+	GlobalUi.bottom_panel.flashlight_picked_up.connect(_on_flashlight_picked_up)
 
 	Inventory.item_used.connect(func(item_type: Item.TYPE, id: String):
 		if ask_for_key_object:
-			ask_for_key_object.try_key(self, item_type, id)
+			if ask_for_key_object.try_key(self, item_type, id):
+				SoundHandler.play_sound(SoundHandler.VALID_USE)
+			else:
+				SoundHandler.play_sound(SoundHandler.INVALID_USE)
 	)
 
 	flashlight.state_changed.connect(_on_flashlight_state_changed)
-	flashlight.toggle()
 
 	interact_detector.request_trigger_object.connect(_on_object_trigger_requested)
 	interact_detector.request_pick_up_item.connect(_on_item_pick_up_requested)
+	
+	footstep_sound_player = SoundHandler.play_sound(SoundHandler.FOOTSTEP, true)
+	footstep_sound_player.reparent(self)
+	footstep_sound_player.volume_db = -10.0
+	footstep_sound_player.stop()
 
 func _input(event: InputEvent) -> void:
 	if state == STATE.CUTSCENE: return
 	if event is InputEventKey:
-		if Input.is_action_just_pressed("ui_cancel"):
-			if state == STATE.KEYS_SELECTING:
-				state = STATE.IDLE
-			else:
-				GlobalUi.toggle_camera_state()
-		elif Input.is_action_just_pressed("action_flashlight"):
-			flashlight.toggle()
+		if Input.is_action_just_pressed("action_flashlight"):
+			toggle_flashlight()
 	
 	if event is InputEventMouseMotion:
 		if state == STATE.KEYS_SELECTING: return
@@ -137,11 +148,15 @@ func _physics_process(delta: float) -> void:
 			speed *= 0.5
 		velocity.x = move_toward(velocity.x, direction.x * speed, delta * 50.0)
 		velocity.z = move_toward(velocity.z, direction.z * speed, delta * 50.0)
+		#footstep_sound_player.play()
+		if foot_step_timer.is_stopped(): foot_step_timer.start()
 	else:
 		state = STATE.IDLE if not is_crouching() else STATE.CROUCH
 		velocity.x = move_toward(velocity.x, 0.0, delta * 50.0)
 		velocity.z = move_toward(velocity.z, 0.0, delta * 50.0)
 		stamina += STAMINA_RECHANGE_SPEED * 2.0 * delta
+		footstep_sound_player.stop()
+		foot_step_timer.stop()
 	move_and_slide()
 
 # External Helpers
@@ -156,6 +171,15 @@ func toggle_crouch() -> void:
 		await crouch_timer.timeout
 		state = STATE.CROUCH
 
+func toggle_flashlight() -> void:
+	if not has_flashlight: return
+	flashlight.toggle()
+	SoundHandler.play_sound(SoundHandler.INVALID_USE)
+
+func exit_immovable_state() -> void:
+	await get_tree().process_frame
+	state = previous_state
+
 func is_crouching() -> bool:
 	return state in [STATE.CROUCH, STATE.CROUCH_WALKING]
 
@@ -165,12 +189,17 @@ func _state_idle() -> void:
 	GlobalUi.play_camera_to_position(camera, Vector3(0.0, 1.5, 0.0))
 
 func _state_walk() -> void:
+	foot_step_timer.wait_time = 0.5
+	footstep_sound_player.play()
 	GlobalUi.play_camera_bouncing(camera, Vector3(0.0, 1.5, 0.0), 1.0)
 
 func _state_run() -> void:
+	foot_step_timer.wait_time = 0.25
+	footstep_sound_player.play()
 	GlobalUi.play_camera_bouncing(camera, Vector3(0.0, 1.5, 0.0), 2.0)
 
 func _state_crouch() -> void:
+	foot_step_timer.wait_time = 0.75
 	GlobalUi.play_camera_to_position(camera, Vector3(0.0, 0.6, 0.0))
 
 func _state_crouch_walking() -> void:
@@ -191,6 +220,15 @@ func _on_state_changed(_new_state: STATE) -> void:
 	interact_detector.collide_with_areas = state != STATE.CUTSCENE
 	interact_detector.collide_with_bodies = state != STATE.CUTSCENE
 
+func _on_global_ui_state_changed(new_state: GlobalUI.STATE) -> void:
+	match new_state:
+		GlobalUi.STATE.MAIN_MENU:
+			state = STATE.CUTSCENE
+		GlobalUi.STATE.CUTSCENE:
+			state = STATE.CUTSCENE
+		GlobalUi.STATE.PLAYING:
+			exit_immovable_state()
+
 func _on_flashlight_state_changed(new_state: Flashlight.STATE) -> void:
 	match new_state:
 		Flashlight.STATE.ON:
@@ -204,14 +242,28 @@ func _on_object_trigger_requested(object: InteractiveObject) -> void:
 func _on_item_pick_up_requested(object: Item) -> void:
 	#Inventory.try_add_item(object.type, object.id, object.sprite.texture, 1)
 	object.pick_up()
-	if interact_detector.is_colliding(): 
+	if object.item_name == "Flashlight": return
+	await get_tree().process_frame # ] -- > wait for the object to completely freed.
+	await get_tree().process_frame # ]
+	if interact_detector.get_collider(): 
 		if interact_detector.interactive_object:
 			interact_detector.interactive_object_detected.emit(interact_detector.interactive_object)
-		elif interact_detector.interactive_object:
-			interact_detector.item_object_detected.emit(interact_detector.interactive_object)
+		elif interact_detector.item:
+			interact_detector.item_object_detected.emit(interact_detector.item)
+	else:
+		GlobalUi.hide_interact_feedback()
 
 func _on_interact_detector_interactive_object_detected(object: InteractiveObject) -> void:
 	GlobalUi.show_interact_feedback(object.feedback_text)
 
 func _on_interact_detector_item_object_detected(object: Item) -> void:
 	GlobalUi.show_interact_feedback("Pick up %s" % object.item_name)
+
+func _on_flashlight_picked_up() -> void:
+	has_flashlight = true
+	toggle_flashlight()
+
+func _on_foot_step_timer_timeout() -> void:
+	footstep_sound_player.pitch_scale = randf_range(1.5, 1.6)
+	footstep_sound_player.play()
+	#print("called")

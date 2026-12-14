@@ -1,10 +1,11 @@
-extends VBoxContainer
+extends Container
 class_name InventoryVisual
 
 @export var type: Item.TYPE = Item.TYPE.UNASSIGN
+@export var minimum_size: Vector2 = Vector2(20.0, 20.0)
 @export var slot_list: Array[TextureRect]
 
-@onready var item_name_label: Label = $Label
+@export var item_name_label: Label
 
 signal request_use_item(item_type: Item.TYPE, id: String)
 
@@ -48,7 +49,7 @@ func _ready() -> void:
 		item_visual_list.append(null)
 		label_list.append(null)
 	Inventory._get_signal_type(type).connect(_on_item_changed)
-	Inventory.visual = self
+	if type == Item.TYPE.KEYS: Inventory.visual = self
 
 func _input(event: InputEvent) -> void:
 	if state != STATE.SELECTION: return
@@ -56,15 +57,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if Input.is_action_just_pressed("move_left"):
 			cursor_slot -= 1
+			SoundHandler.play_sound(SoundHandler.SELECTED)
 		elif Input.is_action_just_pressed("move_right"):
 			cursor_slot += 1
+			SoundHandler.play_sound(SoundHandler.SELECTED)
 		elif Input.is_action_just_pressed("action_interact"):
 			request_use_item.emit(type, Inventory.get_item_id(type, cursor_slot))
-			
 
 # External Helpers
 
 func set_selection(value: bool) -> void:
+	if type == Item.TYPE.CONSUMABLES:return
 	state = STATE.IDLE if !value else STATE.SELECTION
 
 # Internal Helpers
@@ -74,7 +77,7 @@ func _create_item_visual(slot_idx: int, item_name: String, sprite: CompressedTex
 	var new_texture_rect: TextureRect = TextureRect.new()
 	slot.add_child(new_texture_rect)
 	new_texture_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	new_texture_rect.custom_minimum_size = Vector2(20.0, 20.0)
+	new_texture_rect.custom_minimum_size = minimum_size
 	new_texture_rect.texture = sprite
 	new_texture_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	#new_texture_rect.size = Vector2(20.0, 20.0)
@@ -94,7 +97,7 @@ func _create_label_visual(slot_idx: int, quantity: int) -> void:
 	new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	new_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	new_label.set_anchors_preset(Control.PRESET_FULL_RECT)
-	new_label.size = Vector2(20.0, 20.0)
+	new_label.size = minimum_size
 	new_label.text = str(quantity)
 	new_label.visible = quantity > 1
 	label_list[slot_idx] = new_label
@@ -136,6 +139,7 @@ func _state_idle() -> void:
 
 func _state_selection() -> void:
 	cursor_slot = 0
+	SoundHandler.play_sound(SoundHandler.ITEM_SELECTION)
 
 # Signal
 

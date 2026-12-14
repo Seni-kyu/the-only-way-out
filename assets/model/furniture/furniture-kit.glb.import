@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://doayrrr4vb2d6"
-path="res://.godot/imported/furniture-kit.glb-d72dd1da030fb020c27db3dd99186ed4.scn"
+path="res://.godot/imported/furniture-kit.glb-dc4789a92ec32aeb22d38b8c4eb5ea70.scn"
 
 [deps]
 
-source_file="res://assets/furniture-kit.glb"
-dest_files=["res://.godot/imported/furniture-kit.glb-d72dd1da030fb020c27db3dd99186ed4.scn"]
+source_file="res://assets/model/furniture/furniture-kit.glb"
+dest_files=["res://.godot/imported/furniture-kit.glb-dc4789a92ec32aeb22d38b8c4eb5ea70.scn"]
 
 [params]
 

@@ -36,7 +36,7 @@ func valid_key_action(player: Player, item_type: Item.TYPE, id: String) -> void:
 
 	if item_type != Item.TYPE.UNASSIGN and id != "":
 		Inventory.try_add_item(item_type, id, null, -1)
-	if player: player.state = Player.STATE.IDLE
+	if player: player.exit_immovable_state()
 
 	current_item_recieve = item_per_period[item_period]
 	open()

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c10n24axqakme"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_5prc3"]
+[ext_resource type="Texture2D" uid="uid://bxt086adooerw" path="res://assets/sprite/diamond key.png" id="2_vwtut"]
+
+[node name="DiamondKey" unique_id=1996116106 instance=ExtResource("1_5prc3")]
+item_name = "Diamond Key"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_vwtut")

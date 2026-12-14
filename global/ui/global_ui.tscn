@@ -1,19 +1,41 @@
 [gd_scene format=3 uid="uid://27f4cjh84rbu"]
 
 [ext_resource type="Script" uid="uid://17aokssj6jcf" path="res://global/ui/global_ui.gd" id="1_mou73"]
+[ext_resource type="Script" uid="uid://bqwsb16g4um8x" path="res://global/ui/upper_panel.gd" id="2_m8hjc"]
 [ext_resource type="Texture2D" uid="uid://c26i1i5uyodc7" path="res://assets/sprite/background.png" id="2_q855t"]
 [ext_resource type="Script" uid="uid://dgiqd0d4ulw1r" path="res://global/ui/inventory_visual.gd" id="3_bw4gv"]
 [ext_resource type="Texture2D" uid="uid://cp7c41tgjw4ra" path="res://assets/sprite/border.png" id="3_nkvww"]
 [ext_resource type="Script" uid="uid://dbi4yjhk6c4jw" path="res://global/ui/bottom_panel.gd" id="4_bw4gv"]
+[ext_resource type="Script" uid="uid://yuv3w2fd37f1" path="res://global/ui/pause_menu.gd" id="4_kfv1f"]
 [ext_resource type="LabelSettings" uid="uid://b8ukicki1jqhr" path="res://resource/default_label_setting.tres" id="4_m8hjc"]
 [ext_resource type="Texture2D" uid="uid://hn35m718c15q" path="res://assets/sprite/crosshair.png" id="4_q855t"]
 [ext_resource type="FontFile" uid="uid://pw2bk6axwjdj" path="res://assets/font/Kenney Blocks.ttf" id="5_m8hjc"]
+[ext_resource type="Texture2D" uid="uid://bfgdy2sbvrr7e" path="res://assets/sprite/title.png" id="10_aggnl"]
+[ext_resource type="Script" uid="uid://bid8ke42b5o3l" path="res://global/ui/win_screen.gd" id="11_ay8ly"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8ds5"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+[sub_resource type="LabelSettings" id="LabelSettings_8lee2"]
+font_size = 17
+font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
+outline_size = 4
+outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2t3u1"]
+font_size = 18
+font_color = Color(0.95686275, 0.8980392, 0.4862745, 1)
+outline_size = 4
+outline_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aggnl"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_q855t")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(0, 0, 32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yusut"]
 content_margin_left = 24.0
@@ -51,7 +73,9 @@ outline_color = Color(0.36078432, 0.49019608, 0.32941177, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvmxq"]
 bg_color = Color(0, 0, 0, 0)
 border_width_left = 32
+border_width_top = 1
 border_width_right = 32
+border_width_bottom = 1
 border_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_bw4gv"]
@@ -128,64 +152,80 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.8, 0.8, 0.8, 0)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kfv1f"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_nkvww")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(0, 1, 32, 31)
+
 [node name="GlobalUI" type="CanvasLayer" unique_id=2057263418]
 script = ExtResource("1_mou73")
 
-[node name="PauseMenu" type="Control" parent="." unique_id=1753853889]
-visible = false
+[node name="WinScreen" type="Control" parent="." unique_id=1744253250]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("11_ay8ly")
 
-[node name="Background" type="ColorRect" parent="PauseMenu" unique_id=1372582659]
+[node name="ColorRect" type="ColorRect" parent="WinScreen" unique_id=1468657123]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6039216)
+color = Color(0.03529412, 0.16470589, 0.16862746, 1)
 
-[node name="Panel" type="PanelContainer" parent="PauseMenu" unique_id=2110355278]
+[node name="VBox" type="VBoxContainer" parent="WinScreen" unique_id=422953895]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -112.0
-offset_top = -63.0
-offset_right = 112.0
-offset_bottom = 63.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_i8ds5")
 
-[node name="VBox" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=825036663]
+[node name="Label" type="Label" parent="WinScreen/VBox" unique_id=664140792]
 layout_mode = 2
+text = "YOU'VE SURVIVED!"
+label_settings = SubResource("LabelSettings_8lee2")
 
-[node name="Label" type="Label" parent="PauseMenu/Panel/VBox" unique_id=209345246]
+[node name="Label2" type="Label" parent="WinScreen/VBox" unique_id=1838174379]
 layout_mode = 2
-text = "PAUSE"
+text = "Your Time is..."
+label_settings = ExtResource("4_m8hjc")
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="PauseMenu/Panel/VBox" unique_id=393560757]
+[node name="Label3" type="Label" parent="WinScreen/VBox" unique_id=1862640964]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "RESUME"
+mouse_filter = 0
+text = "0:00"
+label_settings = SubResource("LabelSettings_2t3u1")
+horizontal_alignment = 1
 
-[node name="OptionButton" type="Button" parent="PauseMenu/Panel/VBox" unique_id=422288547]
+[node name="MainMenuButton" type="Button" parent="WinScreen/VBox" unique_id=1336154620]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 8
-text = "OPTION"
-
-[node name="MainMenuButton" type="Button" parent="PauseMenu/Panel/VBox" unique_id=829288670]
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "MAIN MUNU"
+theme_override_styles/normal = SubResource("StyleBoxTexture_aggnl")
+text = "Main Menu"
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=784213957]
 anchors_preset = 15
@@ -193,16 +233,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="UpperPanel" type="PanelContainer" parent="VBox" unique_id=2076236712]
+clip_contents = true
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.37
+offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_yusut")
+script = ExtResource("2_m8hjc")
 
 [node name="HBox" type="HBoxContainer" parent="VBox/UpperPanel" unique_id=821796092]
 layout_mode = 2
+offset_transform_enabled = true
 
 [node name="Mentality" type="PanelContainer" parent="VBox/UpperPanel/HBox" unique_id=1507819960]
 layout_mode = 2
@@ -326,13 +372,14 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="KeyInventory" type="VBoxContainer" parent="VBox/UpperPanel/HBox" unique_id=691530242 node_paths=PackedStringArray("slot_list")]
+[node name="KeyInventory" type="VBoxContainer" parent="VBox/UpperPanel/HBox" unique_id=691530242 node_paths=PackedStringArray("slot_list", "item_name_label")]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = -1
 script = ExtResource("3_bw4gv")
 type = 1
 slot_list = [NodePath("HBox/Slot1"), NodePath("HBox/Slot2"), NodePath("HBox/Slot3"), NodePath("HBox/Slot4"), NodePath("HBox/Slot5")]
+item_name_label = NodePath("Label")
 
 [node name="Label" type="Label" parent="VBox/UpperPanel/HBox/KeyInventory" unique_id=1130370334]
 layout_mode = 2
@@ -404,6 +451,7 @@ autowrap_mode = 2
 [node name="MainScreen" type="PanelContainer" parent="VBox" unique_id=1522130001]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hvmxq")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="VBox/MainScreen" unique_id=1720921152]
@@ -417,12 +465,14 @@ patch_margin_bottom = 7
 
 [node name="CenterContainer" type="CenterContainer" parent="VBox/MainScreen" unique_id=89633373]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBox/MainScreen/CenterContainer" unique_id=1069195001]
+[node name="Crosshair" type="TextureRect" parent="VBox/MainScreen/CenterContainer" unique_id=1069195001]
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("4_q855t")
 
-[node name="Label" type="Label" parent="VBox/MainScreen/CenterContainer/TextureRect" unique_id=1763892076]
+[node name="Label" type="Label" parent="VBox/MainScreen/CenterContainer/Crosshair" unique_id=1763892076]
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -441,7 +491,8 @@ horizontal_alignment = 1
 
 [node name="BottomPanel" type="PanelContainer" parent="VBox" unique_id=1242749774]
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.31
 theme_override_styles/panel = SubResource("StyleBoxFlat_ph8mc")
 script = ExtResource("4_bw4gv")
 metadata/_edit_use_anchors_ = true
@@ -461,52 +512,57 @@ theme_override_constants/separation = -2
 
 [node name="StatusLabel" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=1491292917]
 layout_mode = 2
-text = "STATUS"
+text = "Mental"
 label_settings = SubResource("LabelSettings_6p5se")
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="VBox/BottomPanel/HBox/Status/VBox" unique_id=710122190]
 layout_mode = 2
-text = "HIDDEN"
+text = "Stable"
 label_settings = SubResource("LabelSettings_qtttl")
 horizontal_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="VBox/BottomPanel/HBox" unique_id=2124988129]
+[node name="ConsumablesVisual" type="PanelContainer" parent="VBox/BottomPanel/HBox" unique_id=2124988129 node_paths=PackedStringArray("slot_list", "item_name_label")]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3b1fw")
+script = ExtResource("3_bw4gv")
+type = 2
+minimum_size = Vector2(16, 16)
+slot_list = [NodePath("ConsumableItems/ConsumableItems2/TextureRect"), NodePath("ConsumableItems/ConsumableItems2/TextureRect2"), NodePath("ConsumableItems/ConsumableItems2/TextureRect3")]
+item_name_label = NodePath("ConsumableItems/Label")
 
-[node name="ConsumableItems" type="VBoxContainer" parent="VBox/BottomPanel/HBox/PanelContainer" unique_id=66550726]
+[node name="ConsumableItems" type="VBoxContainer" parent="VBox/BottomPanel/HBox/ConsumablesVisual" unique_id=66550726]
 layout_mode = 2
 theme_override_constants/separation = -2
 
-[node name="Label" type="Label" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems" unique_id=956065036]
+[node name="Label" type="Label" parent="VBox/BottomPanel/HBox/ConsumablesVisual/ConsumableItems" unique_id=956065036]
 layout_mode = 2
 size_flags_vertical = 8
 text = "consumables"
 label_settings = SubResource("LabelSettings_ddn4i")
 horizontal_alignment = 1
 
-[node name="ConsumableItems2" type="HBoxContainer" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems" unique_id=2117979379]
+[node name="ConsumableItems2" type="HBoxContainer" parent="VBox/BottomPanel/HBox/ConsumablesVisual/ConsumableItems" unique_id=2117979379]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = -1
 
-[node name="TextureRect" type="TextureRect" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems/ConsumableItems2" unique_id=1262651233]
+[node name="TextureRect" type="TextureRect" parent="VBox/BottomPanel/HBox/ConsumablesVisual/ConsumableItems/ConsumableItems2" unique_id=1262651233]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems/ConsumableItems2" unique_id=491004562]
+[node name="TextureRect2" type="TextureRect" parent="VBox/BottomPanel/HBox/ConsumablesVisual/ConsumableItems/ConsumableItems2" unique_id=491004562]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
 texture = ExtResource("3_nkvww")
 expand_mode = 1
 
-[node name="TextureRect3" type="TextureRect" parent="VBox/BottomPanel/HBox/PanelContainer/ConsumableItems/ConsumableItems2" unique_id=1804863434]
+[node name="TextureRect3" type="TextureRect" parent="VBox/BottomPanel/HBox/ConsumablesVisual/ConsumableItems/ConsumableItems2" unique_id=1804863434]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 8
@@ -516,11 +572,12 @@ expand_mode = 1
 [node name="FlashlightLife" type="VBoxContainer" parent="VBox/BottomPanel/HBox" unique_id=2096441456]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
+size_flags_vertical = 0
 theme_override_constants/separation = 0
 
 [node name="GridContainer" type="GridContainer" parent="VBox/BottomPanel/HBox/FlashlightLife" unique_id=1751248089]
 layout_mode = 2
+size_flags_vertical = 2
 theme_override_constants/v_separation = -1
 columns = 2
 
@@ -546,6 +603,7 @@ value = 7.0
 show_percentage = false
 
 [node name="BatteryLabel" type="Label" parent="VBox/BottomPanel/HBox/FlashlightLife/GridContainer" unique_id=319636983]
+visible = false
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3b1fw")
@@ -555,6 +613,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Battery" type="ProgressBar" parent="VBox/BottomPanel/HBox/FlashlightLife/GridContainer" unique_id=773317643]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -563,3 +622,110 @@ theme_override_styles/background = SubResource("StyleBoxTexture_yusut")
 theme_override_styles/fill = SubResource("StyleBoxFlat_cnxn5")
 step = 1.0
 show_percentage = false
+
+[node name="PauseMenu" type="Control" parent="." unique_id=1753853889]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_kfv1f")
+
+[node name="Background" type="ColorRect" parent="PauseMenu" unique_id=1372582659]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu" unique_id=2110355278]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -43.5
+offset_right = 73.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_kfv1f")
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=825036663]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/Panel/VBox" unique_id=209345246]
+layout_mode = 2
+text = "PAUSE"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="PauseMenu/Panel/VBox" unique_id=393560757]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "RESUME"
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu/Panel/VBox" unique_id=829288670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "MAIN MUNU"
+
+[node name="MainMenu" type="Control" parent="." unique_id=846667433]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 14.0
+offset_right = 146.0
+offset_bottom = 157.58871
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=274437617]
+layout_mode = 0
+offset_right = 138.0
+offset_bottom = 148.0
+theme_override_constants/separation = 13
+
+[node name="Title" type="TextureRect" parent="MainMenu/VBoxContainer" unique_id=1444569770]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("10_aggnl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/VBoxContainer" unique_id=72632851]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="MainMenu/VBoxContainer/VBoxContainer" unique_id=1154418143]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_aggnl")
+text = "PLAY"
+
+[node name="ExitButton" type="Button" parent="MainMenu/VBoxContainer/VBoxContainer" unique_id=346895226]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.54509807, 0.6745098, 0.41568628, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.16470589, 0.16862746, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_aggnl")
+text = "EXIT"
+
+[connection signal="state_changed" from="." to="WinScreen" method="_on_global_ui_state_changed"]
+[connection signal="pressed" from="WinScreen/VBox/MainMenuButton" to="WinScreen" method="_on_main_menu_button_pressed"]
+[connection signal="flashlight_picked_up" from="VBox/BottomPanel" to="VBox/BottomPanel" method="_on_flashlight_picked_up"]
+[connection signal="pressed" from="PauseMenu/Panel/VBox/Resume" to="PauseMenu" method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/Panel/VBox/MainMenuButton" to="PauseMenu" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

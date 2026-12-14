@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dia35celake0u"]
+
+[ext_resource type="AudioStream" uid="uid://k1dltnms8opi" path="res://assets/sounds/horror-test.wav" id="1_8ksn7"]
+[ext_resource type="Script" uid="uid://4ev8dtfrat0x" path="res://global/music_player.gd" id="2_j87c6"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=1878388646]
+stream = ExtResource("1_8ksn7")
+script = ExtResource("2_j87c6")

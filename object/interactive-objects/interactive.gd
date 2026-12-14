@@ -9,6 +9,7 @@ class_name InteractiveObject
 signal selected
 signal unselected
 signal activated(player: Player)
+signal deactivated(player: Player)
 
 enum STATE {
 	ACTIVATE,
@@ -36,15 +37,17 @@ func _ready() -> void:
 func action(_player: Player) -> void:
 	print("%s's action hasn't been overwritten yet." % name)
 
-func try_key(player: Player, item_type: Item.TYPE, id: String) -> void:
+func try_key(player: Player, item_type: Item.TYPE, id: String) -> bool:
 	if id == "":
-		await get_tree().process_frame
-		player.state = Player.STATE.IDLE
-		return
+		#await get_tree().process_frame
+		player.exit_immovable_state()
+		return false
 	if accept_key_id == id:
 		valid_key_action(player, item_type, id)
+		return true
 	else:
 		invalid_key_action(player, item_type, id)
+		return false
 
 func valid_key_action(_player: Player, _item_type: Item.TYPE, _id: String) -> void:
 	print("%s's valid_key_action hasn't been overwritten yet." % name)
@@ -52,7 +55,7 @@ func valid_key_action(_player: Player, _item_type: Item.TYPE, _id: String) -> vo
 func invalid_key_action(player: Player, _item_type: Item.TYPE, _id: String) -> void:
 	await get_tree().process_frame
 	GlobalUi.show_interact_feedback("Key doesn't match.")
-	if player: player.state = Player.STATE.IDLE
+	if player: player.exit_immovable_state()
 
 func _on_selected() -> void:
 	is_selected = true
@@ -66,12 +69,18 @@ func _on_unselected() -> void:
 
 func _state_activate() -> void:
 	collision_shape.disabled = false
+	activated.emit(null)
+	SoundHandler.play_sound(SoundHandler.ACTIVATED)
 
 func _state_activating() -> void:
 	collision_shape.disabled = true
+	SoundHandler.play_sound(SoundHandler.ACTIVATING)
 
 func _state_deactivate() -> void:
 	collision_shape.disabled = false
+	deactivated.emit(null)
+	SoundHandler.play_sound(SoundHandler.ACTIVATED)
 
 func _state_deactivating() -> void:
 	collision_shape.disabled = true
+	SoundHandler.play_sound(SoundHandler.ACTIVATING)

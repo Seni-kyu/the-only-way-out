@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://csqjijjw6wp3r"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_am1mp"]
+[ext_resource type="Texture2D" uid="uid://b8dju67kx4h5a" path="res://assets/sprite/ammom.png" id="2_a15wn"]
+
+[node name="HandgunAmmo" unique_id=1996116106 instance=ExtResource("1_am1mp")]
+item_name = "Handgun Ammo"
+type = 2
+quantity = 15
+stackable = true
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_a15wn")

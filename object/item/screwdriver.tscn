@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://kpf5qs0cg6b5"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_mmyb5"]
+[ext_resource type="Texture2D" uid="uid://dy2lbay24ut8x" path="res://assets/sprite/screwdriver.png" id="2_letvh"]
+
+[node name="Screwdriver" unique_id=1996116106 instance=ExtResource("1_mmyb5")]
+item_name = "Screwdriver"
+type = 1
+stackable = true
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_letvh")

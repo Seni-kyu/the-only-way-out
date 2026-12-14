@@ -705,8 +705,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.3, 0)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("8_3nyli")
-feedback_text = "Insert Cranker"
-key_path = "res://object/item/cranker.tscn"
+feedback_text = "Insert [hand crank]"
+key_path = "res://object/item/hand_crank.tscn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="mega_slot_machine/CrankSlot" unique_id=671530233]
 shape = SubResource("BoxShape3D_3nyli")

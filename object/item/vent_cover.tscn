@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0lgkng2svfog"]
+
+[ext_resource type="PackedScene" uid="uid://21bknq2xjpbc" path="res://object/interactive-objects/interactive_object.tscn" id="1_hx8ev"]
+[ext_resource type="Texture2D" uid="uid://dicspowc52el1" path="res://assets/sprite/vent-cover.png" id="2_iem4n"]
+[ext_resource type="Script" uid="uid://cwvawqefuth3b" path="res://object/item/vent_cover.gd" id="2_tiiih"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iem4n"]
+size = Vector3(1, 1, 0.1)
+
+[node name="VentCover" unique_id=644674275 instance=ExtResource("1_hx8ev")]
+script = ExtResource("2_tiiih")
+feedback_text = "Unscrew"
+key_path = "res://object/item/screwdriver.tscn"
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=87986057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_iem4n")
+disabled = false
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="1" unique_id=272015460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4677285, 0)
+pixel_size = 0.029
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_iem4n")

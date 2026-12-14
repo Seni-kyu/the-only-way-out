@@ -9,6 +9,7 @@ size = Vector3(0.3, 0.3, 0.3)
 [node name="CrateKey" unique_id=1996116106 instance=ExtResource("1_h3duw")]
 item_name = "Crate Key"
 type = 1
+stackable = true
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
 shape = SubResource("BoxShape3D_h3duw")

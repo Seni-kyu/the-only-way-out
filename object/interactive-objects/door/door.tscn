@@ -11,8 +11,10 @@ size = Vector3(0.2, 2.2, 1)
 [node name="Door" unique_id=644674275 node_paths=PackedStringArray("right_door", "lock_1", "lock_2") instance=ExtResource("1_koove")]
 script = ExtResource("1_3kkc7")
 opened = false
-push = false
+push_left = true
+push_right = true
 right_door = NodePath("MeshInstance3D")
+duplicate_rigth_rotation = false
 lock_1 = NodePath("MeshInstance3D/Lock")
 lock_2 = NodePath("MeshInstance3D/Lock2")
 feedback_text = "Open Door"

@@ -22,6 +22,8 @@ config/icon="uid://bxvyvju514nkh"
 
 GlobalUi="*uid://27f4cjh84rbu"
 Inventory="*uid://cy0laujoblgwl"
+SoundHandler="*uid://dkvxd1bhdkkgp"
+MusicPlayer="*uid://dia35celake0u"
 
 [display]
 

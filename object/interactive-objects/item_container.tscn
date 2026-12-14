@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c82a3fxkiip5v"]
+
+[ext_resource type="PackedScene" uid="uid://21bknq2xjpbc" path="res://object/interactive-objects/interactive_object.tscn" id="1_xhx4o"]
+[ext_resource type="Script" uid="uid://cfviqd3tdwqi6" path="res://object/interactive-objects/item_container.gd" id="2_vb8qt"]
+
+[node name="ItemContainer" unique_id=644674275 node_paths=PackedStringArray("items") instance=ExtResource("1_xhx4o")]
+script = ExtResource("2_vb8qt")
+items = []
+feedback_text = "open"

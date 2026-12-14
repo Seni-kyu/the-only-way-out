@@ -9,6 +9,7 @@ class_name MegaSlotMachine
 @onready var camera: Camera3D = $Camera3D
 @onready var crank_slot: InteractiveObject = $mega_slot_machine/CrankSlot
 
+signal animation_stopped
 signal jackpot(code: String)
 signal freedom_granted
 
@@ -40,6 +41,7 @@ func _ready() -> void:
 		slots_tween.append(null)
 		original_slot_rotation.append(slot.rotation)
 		tags.append("skull")
+	#tags[-1] = FREEDOM
 	_correct_all_slot_rotation()
 
 func roll_slots() -> void:
@@ -65,15 +67,17 @@ func roll_slots() -> void:
 func lock_next_slot_to_freedom() -> void:
 	if _is_no_working_slot_left():
 		if tags[10] == FREEDOM:
-			GlobalUi.show_interact_feedback("What was that? How can you do it one more time?")
+			GlobalUi.show_interact_feedback("That wasn't really necesarry. All I need is to pull the lever.")
 		tags[10] = FREEDOM
 		nulltify_working_slot(10)
+		SoundHandler.play_3d_sound(SoundHandler.SLOT_STOPPED, global_position)
 		_correct_all_slot_rotation()
 	for i in working_slot_list.size():
 		if not working_slot_list[i]: continue
 		working_slot_list[i] = null
 		tags[i] = FREEDOM
 		nulltify_working_slot(i)
+		SoundHandler.play_3d_sound(SoundHandler.SLOT_STOPPED, global_position)
 		_correct_all_slot_rotation()
 		break
 
@@ -114,7 +118,6 @@ func _is_no_working_slot_left() -> bool:
 func _correct_all_slot_rotation() -> void:
 	for i in tags.size():
 		slot_list[i].rotation = original_slot_rotation[i]
-		#var correct_idx: int = 
 		slot_list[i].rotate_object_local(
 			Vector3.RIGHT, TAGS_ROTATION[TAGS.find(tags[i])])
 
@@ -122,6 +125,9 @@ func _correct_all_slot_rotation() -> void:
 
 func _on_lever_activated(_player: Player) -> void:
 	roll_slots()
+	var audio_player := SoundHandler.play_3d_sound(SoundHandler.SLOT_MACHINE_ROLLING, global_position, true)
+	await animation_stopped
+	audio_player.queue_free()
 
 func _on_annouce_timer_timeout() -> void:
 	for i in slot_list.size():
@@ -129,18 +135,22 @@ func _on_annouce_timer_timeout() -> void:
 			slots_tween[i].kill()
 			while slots_tween[i].is_valid():
 				await get_tree().process_frame
-			var random_idx: int = randi_range(0, 4) # Slot will not rotate to Freedom when 4 (max 5)
+			var random_idx: int = randi_range(0, 0) # Slot will not rotate to Freedom when 4 (max 5)
 			slot_list[i].rotation = original_slot_rotation[i]
 			slot_list[i].rotate_object_local(
 				Vector3.RIGHT, TAGS_ROTATION[random_idx])
 			tags[i] = (TAGS[random_idx])
 			rolling_slot[i] = false
 			annouce_timer.start()
+			SoundHandler.play_3d_sound(SoundHandler.SLOT_STOPPED, global_position)
 			return
 		else:
 			continue
 	if _is_all_tag_the_same():
 		jackpot.emit(tags[0])
+	else:
+		SoundHandler.play_3d_sound(SoundHandler.SLOT_MACHINE_NOT_HIT, global_position)
+	animation_stopped.emit()
 	lever.state = InteractiveObject.STATE.DEACTIVATE
 
 func _on_jackpot(code: String) -> void:
@@ -149,8 +159,9 @@ func _on_jackpot(code: String) -> void:
 
 func _on_freedom_granted() -> void:
 	if not door: return
-	door.try_key(null, Item.TYPE.UNASSIGN, ":D")
-
+	if door.state == InteractiveObject.STATE.ACTIVATE: return
+	door.try_key(null, Item.TYPE.UNASSIGN, "Slot Machine")
+	SoundHandler.play_3d_sound(SoundHandler.SLOT_MACHINE_HIT_2, door.global_position)
 
 func _on_crank_slot_request_players_camera_transition(player: Player) -> void:
 	var original_transform: Transform3D = player.camera.global_transform

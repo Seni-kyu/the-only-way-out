@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dvv7d6tuidldt"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_jpdld"]
+[ext_resource type="Texture2D" uid="uid://cew7l8yxlbvd2" path="res://assets/sprite/management-key.png" id="2_se0el"]
+
+[node name="ManagementKey" unique_id=1996116106 instance=ExtResource("1_jpdld")]
+item_name = "Management Key"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_se0el")

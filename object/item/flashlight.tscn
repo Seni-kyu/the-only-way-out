@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bkrxmcxkyd5xc"]
+
+[ext_resource type="PackedScene" uid="uid://cdchgsfmn2uwl" path="res://object/item/item.tscn" id="1_uw7gm"]
+[ext_resource type="Script" uid="uid://dlyivhrp7v1t7" path="res://object/item/flashlight_item.gd" id="2_grapj"]
+[ext_resource type="Texture2D" uid="uid://naqp64gufh70" path="res://assets/sprite/flashlight.png" id="2_n0eul"]
+
+[node name="FlashlightItem" unique_id=1996116106 instance=ExtResource("1_uw7gm")]
+script = ExtResource("2_grapj")
+item_name = "Flashlight"
+type = 1
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1230104373]
+disabled = false
+
+[node name="Sprite3D" parent="." index="1" unique_id=1606524388]
+texture = ExtResource("2_n0eul")

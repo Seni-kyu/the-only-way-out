@@ -23,11 +23,13 @@ func _process(_delta: float) -> void:
 		if colliding_object is InteractiveObject:
 			if interactive_object != colliding_object:
 				interactive_object = colliding_object
+				item = null
 				interactive_object_detected.emit(interactive_object)
 				interactive_object.selected.emit()
 		elif colliding_object is Item:
 			if item != colliding_object:
 				item = colliding_object
+				interactive_object = null
 				item_object_detected.emit(item)
 				item.selected.emit()
 	else:
